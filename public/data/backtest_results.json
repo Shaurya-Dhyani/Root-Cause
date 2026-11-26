@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T09:47:23.032172+00:00",
+  "generated_at": "2026-11-26T22:05:07.205288+00:00",
   "data_source": "seed_demo",
   "series_count": 25,
   "prophet_beats_baselines_count": 13,
@@ -18,8 +18,8 @@
           "mape": 3.78
         },
         "prophet": {
-          "mae": 123.52,
-          "mape": 3.65
+          "mae": 124.21,
+          "mape": 3.67
         }
       },
       "best_baseline_mae": 89.05,
@@ -40,8 +40,8 @@
           "mape": 2.05
         },
         "prophet": {
-          "mae": 89.92,
-          "mape": 2.29
+          "mae": 90.3,
+          "mape": 2.3
         }
       },
       "best_baseline_mae": 64.87,
@@ -62,8 +62,8 @@
           "mape": 1.94
         },
         "prophet": {
-          "mae": 70.97,
-          "mape": 1.97
+          "mae": 71.7,
+          "mape": 1.99
         }
       },
       "best_baseline_mae": 69.45,
@@ -84,8 +84,8 @@
           "mape": 2.82
         },
         "prophet": {
-          "mae": 76.3,
-          "mape": 2.2
+          "mae": 75.78,
+          "mape": 2.19
         }
       },
       "best_baseline_mae": 93.24,
@@ -106,7 +106,7 @@
           "mape": 3.44
         },
         "prophet": {
-          "mae": 71.39,
+          "mae": 71.31,
           "mape": 1.97
         }
       },
@@ -128,7 +128,7 @@
           "mape": 2.44
         },
         "prophet": {
-          "mae": 49.19,
+          "mae": 49.24,
           "mape": 1.94
         }
       },
@@ -150,8 +150,8 @@
           "mape": 2.11
         },
         "prophet": {
-          "mae": 45.47,
-          "mape": 1.64
+          "mae": 45.15,
+          "mape": 1.63
         }
       },
       "best_baseline_mae": 58.54,
@@ -172,8 +172,8 @@
           "mape": 1.54
         },
         "prophet": {
-          "mae": 44.19,
-          "mape": 1.62
+          "mae": 44.35,
+          "mape": 1.63
         }
       },
       "best_baseline_mae": 39.05,
@@ -194,8 +194,8 @@
           "mape": 1.76
         },
         "prophet": {
-          "mae": 47.06,
-          "mape": 1.87
+          "mae": 47.09,
+          "mape": 1.88
         }
       },
       "best_baseline_mae": 44.51,
@@ -216,8 +216,8 @@
           "mape": 1.99
         },
         "prophet": {
-          "mae": 36.8,
-          "mape": 1.42
+          "mae": 37.28,
+          "mape": 1.43
         }
       },
       "best_baseline_mae": 52.07,
@@ -260,8 +260,8 @@
           "mape": 5.6
         },
         "prophet": {
-          "mae": 125.89,
-          "mape": 3.86
+          "mae": 126.88,
+          "mape": 3.89
         }
       },
       "best_baseline_mae": 123.33,
@@ -282,8 +282,8 @@
           "mape": 4.27
         },
         "prophet": {
-          "mae": 129.39,
-          "mape": 4.6
+          "mae": 129.15,
+          "mape": 4.59
         }
       },
       "best_baseline_mae": 122.95,
@@ -304,8 +304,8 @@
           "mape": 4.7
         },
         "prophet": {
-          "mae": 118.42,
-          "mape": 4.14
+          "mae": 118.05,
+          "mape": 4.13
         }
       },
       "best_baseline_mae": 133.24,
@@ -326,7 +326,7 @@
           "mape": 3.06
         },
         "prophet": {
-          "mae": 70.93,
+          "mae": 71.13,
           "mape": 2.42
         }
       },
@@ -348,8 +348,8 @@
           "mape": 10.18
         },
         "prophet": {
-          "mae": 129.51,
-          "mape": 7.75
+          "mae": 129.84,
+          "mape": 7.76
         }
       },
       "best_baseline_mae": 163.12,
@@ -370,8 +370,8 @@
           "mape": 13.98
         },
         "prophet": {
-          "mae": 207.89,
-          "mape": 11.6
+          "mae": 207.3,
+          "mape": 11.56
         }
       },
       "best_baseline_mae": 185.13,
@@ -392,8 +392,8 @@
           "mape": 12.17
         },
         "prophet": {
-          "mae": 135.19,
-          "mape": 7.78
+          "mae": 134.25,
+          "mape": 7.73
         }
       },
       "best_baseline_mae": 158.55,
@@ -414,8 +414,8 @@
           "mape": 11.87
         },
         "prophet": {
-          "mae": 135.28,
-          "mape": 7.96
+          "mae": 130.83,
+          "mape": 7.72
         }
       },
       "best_baseline_mae": 153.82,
@@ -436,7 +436,7 @@
           "mape": 5.91
         },
         "prophet": {
-          "mae": 97.86,
+          "mae": 97.79,
           "mape": 5.47
         }
       },
@@ -458,7 +458,7 @@
           "mape": 1.97
         },
         "prophet": {
-          "mae": 58.83,
+          "mae": 58.78,
           "mape": 1.77
         }
       },
@@ -480,8 +480,8 @@
           "mape": 1.69
         },
         "prophet": {
-          "mae": 66.65,
-          "mape": 1.71
+          "mae": 66.26,
+          "mape": 1.7
         }
       },
       "best_baseline_mae": 65.79,
@@ -502,7 +502,7 @@
           "mape": 1.4
         },
         "prophet": {
-          "mae": 49.6,
+          "mae": 49.32,
           "mape": 1.37
         }
       },
@@ -524,7 +524,7 @@
           "mape": 2.32
         },
         "prophet": {
-          "mae": 49.69,
+          "mae": 49.76,
           "mape": 1.51
         }
       },
@@ -546,7 +546,7 @@
           "mape": 1.56
         },
         "prophet": {
-          "mae": 55.11,
+          "mae": 54.87,
           "mape": 1.55
         }
       },
