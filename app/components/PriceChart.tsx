@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { t, type LangCode } from "../i18n";
+import { formatINR, t, type LangCode } from "../i18n";
 import type { ForecastPoint, HistoryPoint } from "../types/market";
 
 interface PriceChartProps {
@@ -42,6 +42,9 @@ function formatShortDate(iso: string): string {
 
 export default function PriceChart({ history, forecast, lang }: PriceChartProps) {
   const recentHistory = history.slice(-60);
+  const displayedForecast = forecast.slice(0, 21);
+  const forecastDays = displayedForecast.length || 21;
+
   const data: ChartDatum[] = recentHistory.map((pt, idx) => {
     const isLastHistory = idx === recentHistory.length - 1;
     return {
@@ -53,7 +56,7 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
     };
   });
 
-  for (const pt of forecast.slice(0, 21)) {
+  for (const pt of displayedForecast) {
     data.push({
       date: pt.date,
       label: formatShortDate(pt.date),
@@ -68,13 +71,17 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
   return (
     <section className="rounded-2xl border-2 border-slate-300 bg-white p-4 shadow-sm">
       <div className="mb-3">
-        <h2 className="text-lg font-bold text-slate-950">{t(lang, "chart_title")}</h2>
-        <p className="text-sm font-medium text-slate-700">{t(lang, "chart_subtitle")}</p>
+        <h2 className="text-lg font-bold leading-snug text-slate-950">
+          {t(lang, "chart_title", { days: forecastDays })}
+        </h2>
+        <p className="mt-0.5 text-sm font-medium leading-relaxed text-slate-700">
+          {t(lang, "chart_subtitle", { days: forecastDays })}
+        </p>
       </div>
 
-      <div className="mb-3 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-800">
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold leading-snug text-slate-800">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-1 w-5 rounded bg-slate-900" />
+          <span className="inline-block h-1 w-5 rounded bg-slate-500" />
           {t(lang, "legend_history")}
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -89,7 +96,7 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
 
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
+          <ComposedChart data={data} margin={{ top: 24, right: 12, left: 4, bottom: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
             <XAxis
               dataKey="label"
@@ -99,10 +106,10 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
             />
             <YAxis
               tick={{ fill: "#1e293b", fontSize: 11, fontWeight: 600 }}
-              width={54}
+              width={64}
               stroke="#64748b"
               domain={["auto", "auto"]}
-              tickFormatter={(v: number) => `₹${Math.round(v)}`}
+              tickFormatter={(v: number) => formatINR(v)}
             />
             <Tooltip
               contentStyle={{
@@ -116,7 +123,7 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
               formatter={(value: unknown, name: string) => {
                 if (Array.isArray(value)) {
                   return [
-                    `₹${Math.round(Number(value[0]))} – ₹${Math.round(Number(value[1]))}`,
+                    `${formatINR(Number(value[0]))} – ${formatINR(Number(value[1]))}`,
                     t(lang, "legend_band"),
                   ];
                 }
@@ -124,7 +131,7 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
                   name === "historyPrice"
                     ? t(lang, "legend_history")
                     : t(lang, "legend_forecast");
-                return [`₹${Math.round(Number(value))}`, label];
+                return [formatINR(Number(value)), label];
               }}
             />
             {splitDate ? (
@@ -133,6 +140,13 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
                 stroke="#475569"
                 strokeDasharray="4 4"
                 strokeWidth={1.5}
+                label={{
+                  value: t(lang, "chart_today"),
+                  position: "top",
+                  fill: "#334155",
+                  fontSize: 11,
+                  fontWeight: 700,
+                }}
               />
             ) : null}
             <Area
@@ -140,14 +154,14 @@ export default function PriceChart({ history, forecast, lang }: PriceChartProps)
               dataKey="band"
               stroke="none"
               fill="#86efac"
-              fillOpacity={0.5}
+              fillOpacity={0.45}
               isAnimationActive={false}
             />
             <Line
               type="monotone"
               dataKey="historyPrice"
-              stroke="#0f172a"
-              strokeWidth={2.5}
+              stroke="#64748b"
+              strokeWidth={2}
               dot={false}
               isAnimationActive={false}
             />

@@ -127,9 +127,11 @@ def generate_seed_dataset(
                 mandi_factor = MANDI_PRICE_FACTOR.get(crop_id, {}).get(mandi_id, 1.0)
 
                 ar_noise = 0.0
+                shock = 0.0
+                mandi_phase_jitter = float(rng.uniform(-0.12, 0.12))
                 for offset in range(num_days):
                     current_day = start_date + timedelta(days=offset)
-                    # Leave realistic Sunday market closures (~50% of Sundays omitted)
+                    # Leave realistic Sunday market closures (~65% of Sundays omitted)
                     # but always include the final 3 days so "today" is present
                     if (
                         current_day.weekday() == 6
@@ -140,21 +142,22 @@ def generate_seed_dataset(
 
                     day_of_year = current_day.timetuple().tm_yday
                     yearly = dyn["amp_yearly"] * math.cos(
-                        (2 * math.pi * day_of_year / 365.25) + dyn["phase_yearly"]
+                        (2 * math.pi * day_of_year / 365.25) + dyn["phase_yearly"] + mandi_phase_jitter
                     )
-                    # Second harmonic for realistic agricultural supply waves
+                    # Second harmonic for asymmetric harvest/lean supply waves
                     half_yearly = 0.25 * dyn["amp_yearly"] * math.sin(
-                        (4 * math.pi * day_of_year / 365.25) + dyn["phase_yearly"]
-                    )
-                    weekly = dyn["amp_weekly"] * math.sin(
-                        2 * math.pi * current_day.weekday() / 7.0
+                        (4 * math.pi * day_of_year / 365.25) + dyn["phase_yearly"] + mandi_phase_jitter
                     )
                     drift = dyn["drift_per_year"] * (offset / 365.25)
 
-                    # Mean-reverting AR(1) disturbance
-                    ar_noise = 0.68 * ar_noise + float(rng.normal(0.0, dyn["volatility"]))
+                    # Mean-reverting AR(1) disturbance + occasional decaying supply/demand shocks
+                    ar_noise = 0.75 * ar_noise + float(rng.normal(0.0, dyn["volatility"]))
+                    shock *= 0.82
+                    if rng.random() < 0.025:
+                        shock += float(rng.choice([-1.0, 1.0]) * rng.uniform(0.02, 0.045))
+                    daily_jitter = float(rng.normal(0.0, dyn["volatility"] * 0.35))
 
-                    multiplier = mandi_factor * (1.0 + yearly + half_yearly + weekly + drift + ar_noise)
+                    multiplier = mandi_factor * (1.0 + yearly + half_yearly + drift + ar_noise + shock + daily_jitter)
                     modal_price = round(max(min_p, min(max_p, base_price * multiplier)) / 5.0) * 5.0
 
                     spread = max(30.0, round(modal_price * 0.06 / 5.0) * 5.0)

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-26T09:26:02.652647+00:00",
+  "generated_at": "2026-11-26T09:47:23.032172+00:00",
   "data_source": "seed_demo",
   "series_count": 25,
-  "prophet_beats_baselines_count": 15,
+  "prophet_beats_baselines_count": 13,
   "series": {
     "ragi_tumkur": {
       "folds_evaluated": 3,
@@ -10,43 +10,43 @@
       "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 84.32,
-          "mape": 2.47
+          "mae": 89.05,
+          "mape": 2.64
         },
         "ma7": {
-          "mae": 89.0,
-          "mape": 2.61
+          "mae": 127.1,
+          "mape": 3.78
         },
         "prophet": {
-          "mae": 70.78,
-          "mape": 2.04
+          "mae": 123.52,
+          "mape": 3.65
         }
       },
-      "best_baseline_mae": 84.32,
-      "best_baseline_mape": 2.47,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 89.05,
+      "best_baseline_mape": 2.64,
+      "prophet_beats_baselines": false
     },
     "ragi_bengaluru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 39,
       "models": {
         "naive": {
-          "mae": 82.57,
-          "mape": 2.19
+          "mae": 64.87,
+          "mape": 1.65
         },
         "ma7": {
-          "mae": 108.76,
-          "mape": 2.83
+          "mae": 80.13,
+          "mape": 2.05
         },
         "prophet": {
-          "mae": 65.98,
-          "mape": 1.71
+          "mae": 89.92,
+          "mape": 2.29
         }
       },
-      "best_baseline_mae": 82.57,
-      "best_baseline_mape": 2.19,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 64.87,
+      "best_baseline_mape": 1.65,
+      "prophet_beats_baselines": false
     },
     "ragi_mysuru": {
       "folds_evaluated": 3,
@@ -54,153 +54,153 @@
       "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 90.79,
-          "mape": 2.46
+          "mae": 71.97,
+          "mape": 2.02
         },
         "ma7": {
-          "mae": 101.99,
-          "mape": 2.8
+          "mae": 69.45,
+          "mape": 1.94
         },
         "prophet": {
-          "mae": 92.04,
-          "mape": 2.54
+          "mae": 70.97,
+          "mape": 1.97
         }
       },
-      "best_baseline_mae": 90.79,
-      "best_baseline_mape": 2.46,
+      "best_baseline_mae": 69.45,
+      "best_baseline_mape": 1.94,
       "prophet_beats_baselines": false
     },
     "ragi_hassan": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 38,
+      "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 98.82,
-          "mape": 2.86
+          "mae": 93.24,
+          "mape": 2.69
         },
         "ma7": {
-          "mae": 88.98,
-          "mape": 2.56
+          "mae": 97.37,
+          "mape": 2.82
         },
         "prophet": {
-          "mae": 67.68,
-          "mape": 1.94
+          "mae": 76.3,
+          "mape": 2.2
         }
       },
-      "best_baseline_mae": 88.98,
-      "best_baseline_mape": 2.56,
+      "best_baseline_mae": 93.24,
+      "best_baseline_mape": 2.69,
       "prophet_beats_baselines": true
     },
     "ragi_mandya": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 38,
+      "points_evaluated": 39,
       "models": {
         "naive": {
-          "mae": 86.45,
-          "mape": 2.34
+          "mae": 128.97,
+          "mape": 3.56
         },
         "ma7": {
-          "mae": 86.0,
-          "mape": 2.34
+          "mae": 124.47,
+          "mape": 3.44
         },
         "prophet": {
-          "mae": 79.41,
-          "mape": 2.15
+          "mae": 71.39,
+          "mape": 1.97
         }
       },
-      "best_baseline_mae": 86.0,
-      "best_baseline_mape": 2.34,
+      "best_baseline_mae": 124.47,
+      "best_baseline_mape": 3.44,
       "prophet_beats_baselines": true
     },
     "wheat_tumkur": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 42.43,
-          "mape": 1.63
+          "mae": 50.26,
+          "mape": 1.98
         },
         "ma7": {
-          "mae": 34.94,
-          "mape": 1.34
+          "mae": 62.09,
+          "mape": 2.44
         },
         "prophet": {
-          "mae": 28.17,
-          "mape": 1.07
+          "mae": 49.19,
+          "mape": 1.94
         }
       },
-      "best_baseline_mae": 34.94,
-      "best_baseline_mape": 1.34,
+      "best_baseline_mae": 50.26,
+      "best_baseline_mape": 1.98,
       "prophet_beats_baselines": true
     },
     "wheat_bengaluru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 41,
       "models": {
         "naive": {
-          "mae": 52.82,
-          "mape": 1.88
+          "mae": 64.39,
+          "mape": 2.3
         },
         "ma7": {
-          "mae": 57.77,
-          "mape": 2.07
+          "mae": 58.54,
+          "mape": 2.11
         },
         "prophet": {
-          "mae": 41.97,
-          "mape": 1.5
+          "mae": 45.47,
+          "mape": 1.64
         }
       },
-      "best_baseline_mae": 52.82,
-      "best_baseline_mape": 1.88,
+      "best_baseline_mae": 58.54,
+      "best_baseline_mape": 2.11,
       "prophet_beats_baselines": true
     },
     "wheat_mysuru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 40,
+      "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 71.25,
-          "mape": 2.65
+          "mae": 39.05,
+          "mape": 1.45
         },
         "ma7": {
-          "mae": 39.57,
-          "mape": 1.48
+          "mae": 41.6,
+          "mape": 1.54
         },
         "prophet": {
-          "mae": 40.9,
-          "mape": 1.51
+          "mae": 44.19,
+          "mape": 1.62
         }
       },
-      "best_baseline_mae": 39.57,
-      "best_baseline_mape": 1.48,
+      "best_baseline_mae": 39.05,
+      "best_baseline_mape": 1.45,
       "prophet_beats_baselines": false
     },
     "wheat_hassan": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 36,
+      "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 59.31,
-          "mape": 2.35
+          "mae": 61.32,
+          "mape": 2.46
         },
         "ma7": {
-          "mae": 50.62,
-          "mape": 2.0
+          "mae": 44.51,
+          "mape": 1.76
         },
         "prophet": {
-          "mae": 39.42,
-          "mape": 1.55
+          "mae": 47.06,
+          "mape": 1.87
         }
       },
-      "best_baseline_mae": 50.62,
-      "best_baseline_mape": 2.0,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 44.51,
+      "best_baseline_mape": 1.76,
+      "prophet_beats_baselines": false
     },
     "wheat_mandya": {
       "folds_evaluated": 3,
@@ -208,43 +208,43 @@
       "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 92.89,
-          "mape": 3.58
+          "mae": 81.84,
+          "mape": 3.14
         },
         "ma7": {
-          "mae": 47.33,
-          "mape": 1.82
+          "mae": 52.07,
+          "mape": 1.99
         },
         "prophet": {
-          "mae": 48.97,
-          "mape": 1.88
+          "mae": 36.8,
+          "mape": 1.42
         }
       },
-      "best_baseline_mae": 47.33,
-      "best_baseline_mape": 1.82,
-      "prophet_beats_baselines": false
+      "best_baseline_mae": 52.07,
+      "best_baseline_mape": 1.99,
+      "prophet_beats_baselines": true
     },
     "onion_tumkur": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 88.85,
-          "mape": 3.21
+          "mae": 169.73,
+          "mape": 6.17
         },
         "ma7": {
-          "mae": 118.97,
-          "mape": 4.19
+          "mae": 127.7,
+          "mape": 4.64
         },
         "prophet": {
-          "mae": 108.44,
-          "mape": 3.9
+          "mae": 106.17,
+          "mape": 3.93
         }
       },
-      "best_baseline_mae": 88.85,
-      "best_baseline_mape": 3.21,
-      "prophet_beats_baselines": false
+      "best_baseline_mae": 127.7,
+      "best_baseline_mape": 4.64,
+      "prophet_beats_baselines": true
     },
     "onion_bengaluru": {
       "folds_evaluated": 3,
@@ -252,153 +252,153 @@
       "points_evaluated": 39,
       "models": {
         "naive": {
-          "mae": 97.05,
-          "mape": 3.09
+          "mae": 123.33,
+          "mape": 3.75
         },
         "ma7": {
-          "mae": 115.95,
-          "mape": 3.66
+          "mae": 185.02,
+          "mape": 5.6
         },
         "prophet": {
-          "mae": 111.0,
-          "mape": 3.54
+          "mae": 125.89,
+          "mape": 3.86
         }
       },
-      "best_baseline_mae": 97.05,
-      "best_baseline_mape": 3.09,
+      "best_baseline_mae": 123.33,
+      "best_baseline_mape": 3.75,
       "prophet_beats_baselines": false
     },
     "onion_mysuru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 102.56,
-          "mape": 3.4
+          "mae": 123.51,
+          "mape": 4.35
         },
         "ma7": {
-          "mae": 115.09,
-          "mape": 3.79
+          "mae": 122.95,
+          "mape": 4.27
         },
         "prophet": {
-          "mae": 147.49,
-          "mape": 4.99
+          "mae": 129.39,
+          "mape": 4.6
         }
       },
-      "best_baseline_mae": 102.56,
-      "best_baseline_mape": 3.4,
+      "best_baseline_mae": 122.95,
+      "best_baseline_mape": 4.27,
       "prophet_beats_baselines": false
     },
     "onion_hassan": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 41,
       "models": {
         "naive": {
-          "mae": 121.08,
-          "mape": 4.38
+          "mae": 142.56,
+          "mape": 5.09
         },
         "ma7": {
-          "mae": 113.92,
-          "mape": 4.13
+          "mae": 133.24,
+          "mape": 4.7
         },
         "prophet": {
-          "mae": 91.06,
-          "mape": 3.35
+          "mae": 118.42,
+          "mape": 4.14
         }
       },
-      "best_baseline_mae": 113.92,
-      "best_baseline_mape": 4.13,
+      "best_baseline_mae": 133.24,
+      "best_baseline_mape": 4.7,
       "prophet_beats_baselines": true
     },
     "onion_mandya": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 41,
       "models": {
         "naive": {
-          "mae": 174.62,
-          "mape": 6.02
+          "mae": 92.32,
+          "mape": 3.14
         },
         "ma7": {
-          "mae": 143.68,
-          "mape": 4.94
+          "mae": 90.38,
+          "mape": 3.06
         },
         "prophet": {
-          "mae": 122.83,
-          "mape": 4.28
+          "mae": 70.93,
+          "mape": 2.42
         }
       },
-      "best_baseline_mae": 143.68,
-      "best_baseline_mape": 4.94,
+      "best_baseline_mae": 90.38,
+      "best_baseline_mape": 3.06,
       "prophet_beats_baselines": true
     },
     "tomato_tumkur": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 125.54,
-          "mape": 7.33
+          "mae": 215.13,
+          "mape": 13.59
         },
         "ma7": {
-          "mae": 145.29,
-          "mape": 8.57
+          "mae": 163.12,
+          "mape": 10.18
         },
         "prophet": {
-          "mae": 120.01,
-          "mape": 7.04
+          "mae": 129.51,
+          "mape": 7.75
         }
       },
-      "best_baseline_mae": 125.54,
-      "best_baseline_mape": 7.33,
+      "best_baseline_mae": 163.12,
+      "best_baseline_mape": 10.18,
       "prophet_beats_baselines": true
     },
     "tomato_bengaluru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 39,
       "models": {
         "naive": {
-          "mae": 204.86,
-          "mape": 10.86
+          "mae": 185.13,
+          "mape": 10.5
         },
         "ma7": {
-          "mae": 134.79,
-          "mape": 7.34
+          "mae": 246.59,
+          "mape": 13.98
         },
         "prophet": {
-          "mae": 118.33,
-          "mape": 6.13
+          "mae": 207.89,
+          "mape": 11.6
         }
       },
-      "best_baseline_mae": 134.79,
-      "best_baseline_mape": 7.34,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 185.13,
+      "best_baseline_mape": 10.5,
+      "prophet_beats_baselines": false
     },
     "tomato_mysuru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 40,
+      "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 80.88,
-          "mape": 4.72
+          "mae": 158.55,
+          "mape": 9.46
         },
         "ma7": {
-          "mae": 83.45,
-          "mape": 4.82
+          "mae": 202.03,
+          "mape": 12.17
         },
         "prophet": {
-          "mae": 99.81,
-          "mape": 5.62
+          "mae": 135.19,
+          "mape": 7.78
         }
       },
-      "best_baseline_mae": 80.88,
-      "best_baseline_mape": 4.72,
-      "prophet_beats_baselines": false
+      "best_baseline_mae": 158.55,
+      "best_baseline_mape": 9.46,
+      "prophet_beats_baselines": true
     },
     "tomato_hassan": {
       "folds_evaluated": 3,
@@ -406,20 +406,20 @@
       "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 121.71,
-          "mape": 6.83
+          "mae": 153.82,
+          "mape": 9.13
         },
         "ma7": {
-          "mae": 93.87,
-          "mape": 5.21
+          "mae": 196.56,
+          "mape": 11.87
         },
         "prophet": {
-          "mae": 77.93,
-          "mape": 4.08
+          "mae": 135.28,
+          "mape": 7.96
         }
       },
-      "best_baseline_mae": 93.87,
-      "best_baseline_mape": 5.21,
+      "best_baseline_mae": 153.82,
+      "best_baseline_mape": 9.13,
       "prophet_beats_baselines": true
     },
     "tomato_mandya": {
@@ -428,108 +428,108 @@
       "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 115.0,
-          "mape": 6.71
+          "mae": 147.76,
+          "mape": 8.16
         },
         "ma7": {
-          "mae": 146.54,
-          "mape": 8.56
+          "mae": 105.13,
+          "mape": 5.91
         },
         "prophet": {
-          "mae": 122.07,
-          "mape": 6.79
+          "mae": 97.86,
+          "mape": 5.47
         }
       },
-      "best_baseline_mae": 115.0,
-      "best_baseline_mape": 6.71,
-      "prophet_beats_baselines": false
+      "best_baseline_mae": 105.13,
+      "best_baseline_mape": 5.91,
+      "prophet_beats_baselines": true
     },
     "coconut_tumkur": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 37,
       "models": {
         "naive": {
-          "mae": 54.23,
+          "mae": 54.73,
           "mape": 1.63
         },
         "ma7": {
-          "mae": 76.7,
-          "mape": 2.3
+          "mae": 65.29,
+          "mape": 1.97
         },
         "prophet": {
-          "mae": 94.15,
-          "mape": 2.8
+          "mae": 58.83,
+          "mape": 1.77
         }
       },
-      "best_baseline_mae": 54.23,
+      "best_baseline_mae": 54.73,
       "best_baseline_mape": 1.63,
       "prophet_beats_baselines": false
     },
     "coconut_bengaluru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 39,
+      "points_evaluated": 40,
       "models": {
         "naive": {
-          "mae": 46.67,
-          "mape": 1.21
+          "mae": 85.0,
+          "mape": 2.19
         },
         "ma7": {
-          "mae": 62.0,
-          "mape": 1.6
+          "mae": 65.79,
+          "mape": 1.69
         },
         "prophet": {
-          "mae": 47.21,
-          "mape": 1.22
+          "mae": 66.65,
+          "mape": 1.71
         }
       },
-      "best_baseline_mae": 46.67,
-      "best_baseline_mape": 1.21,
+      "best_baseline_mae": 65.79,
+      "best_baseline_mape": 1.69,
       "prophet_beats_baselines": false
     },
     "coconut_mysuru": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 64.59,
-          "mape": 1.79
+          "mae": 45.92,
+          "mape": 1.27
         },
         "ma7": {
-          "mae": 47.45,
-          "mape": 1.32
+          "mae": 50.47,
+          "mape": 1.4
         },
         "prophet": {
-          "mae": 43.05,
-          "mape": 1.18
+          "mae": 49.6,
+          "mape": 1.37
         }
       },
-      "best_baseline_mae": 47.45,
-      "best_baseline_mape": 1.32,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 45.92,
+      "best_baseline_mape": 1.27,
+      "prophet_beats_baselines": false
     },
     "coconut_hassan": {
       "folds_evaluated": 3,
       "horizon_days": 14,
-      "points_evaluated": 37,
+      "points_evaluated": 39,
       "models": {
         "naive": {
-          "mae": 51.89,
-          "mape": 1.55
+          "mae": 67.95,
+          "mape": 2.07
         },
         "ma7": {
-          "mae": 56.7,
-          "mape": 1.7
+          "mae": 76.39,
+          "mape": 2.32
         },
         "prophet": {
-          "mae": 35.23,
-          "mape": 1.05
+          "mae": 49.69,
+          "mape": 1.51
         }
       },
-      "best_baseline_mae": 51.89,
-      "best_baseline_mape": 1.55,
+      "best_baseline_mae": 67.95,
+      "best_baseline_mape": 2.07,
       "prophet_beats_baselines": true
     },
     "coconut_mandya": {
@@ -538,21 +538,21 @@
       "points_evaluated": 38,
       "models": {
         "naive": {
-          "mae": 76.71,
-          "mape": 2.14
+          "mae": 52.11,
+          "mape": 1.46
         },
         "ma7": {
-          "mae": 65.06,
-          "mape": 1.8
+          "mae": 55.49,
+          "mape": 1.56
         },
         "prophet": {
-          "mae": 59.28,
-          "mape": 1.63
+          "mae": 55.11,
+          "mape": 1.55
         }
       },
-      "best_baseline_mae": 65.06,
-      "best_baseline_mape": 1.8,
-      "prophet_beats_baselines": true
+      "best_baseline_mae": 52.11,
+      "best_baseline_mape": 1.46,
+      "prophet_beats_baselines": false
     }
   }
 }

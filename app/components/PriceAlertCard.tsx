@@ -79,9 +79,9 @@ export default function PriceAlertCard({
         ) : (
           <Bell className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" aria-hidden="true" />
         )}
-        <div>
-          <h2 className="text-lg font-bold text-slate-950">{t(lang, "alert_title")}</h2>
-          <p className="text-sm font-medium text-slate-700">
+        <div className="min-w-0">
+          <h2 className="text-lg font-bold leading-snug text-slate-950">{t(lang, "alert_title")}</h2>
+          <p className="mt-0.5 text-sm font-medium leading-relaxed text-slate-700">
             {t(lang, "alert_desc", { crop: cropName, mandi: mandiName })}
           </p>
         </div>

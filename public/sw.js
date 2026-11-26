@@ -1,4 +1,4 @@
-const CACHE_VERSION = "root-cause-v1";
+const CACHE_VERSION = "root-cause-v2";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
@@ -64,7 +64,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static assets, icons, and pre-generated MP3 audio
+  // Cache-first for static assets, icons, fonts, and pre-generated MP3 audio
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

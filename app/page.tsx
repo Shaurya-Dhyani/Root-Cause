@@ -271,16 +271,18 @@ export default function HomePage() {
       const reason = t(activeLang, `reason_${data.advice.reason_code}`, {
         days: data.advice.horizon_days,
         pct: Math.abs(data.advice.expected_change_pct).toFixed(1),
+        peak: Math.round(data.advice.peak_price),
       });
-      const better = data.advice.better_nearby_mandi
-        ? " " +
-          t(activeLang, "better_mandi_tip", {
-            mandi: localizedName(data.advice.better_nearby_mandi.name, activeLang),
-            km: data.advice.better_nearby_mandi.distance_km,
-            price: Math.round(data.advice.better_nearby_mandi.current_price),
-            gain: Math.round(data.advice.better_nearby_mandi.net_gain),
-          })
-        : "";
+      const better =
+        data.advice.better_nearby_mandi && Math.round(data.advice.better_nearby_mandi.net_gain) > 0
+          ? " " +
+            t(activeLang, "better_mandi_tip", {
+              mandi: localizedName(data.advice.better_nearby_mandi.name, activeLang),
+              km: data.advice.better_nearby_mandi.distance_km,
+              price: Math.round(data.advice.better_nearby_mandi.current_price),
+              gain: Math.round(data.advice.better_nearby_mandi.net_gain),
+            })
+          : "";
       return `${actionLabel}. ${reason}${better}`;
     },
     []
@@ -366,376 +368,392 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-lg flex-col bg-[#f8faf7]">
-      {/* Persistent Top Header with Instant Language Switcher */}
-      <header className="sticky top-0 z-20 border-b-2 border-slate-300 bg-white/95 px-4 py-3 backdrop-blur">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            {step !== "language" ? (
-              <button
-                type="button"
-                onClick={() => {
-                  stopAudio();
-                  setStep(step === "result" ? "selector" : "language");
-                }}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-300 bg-slate-100 text-slate-900 active:bg-slate-200"
-                aria-label={t(lang, "change_selection")}
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-            ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-white">
-                <Sprout className="h-6 w-6" aria-hidden="true" />
+    <div className="min-h-screen bg-[#e9efe4] sm:px-4 sm:py-6">
+      <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-[#f8faf7] sm:min-h-[calc(100vh-3rem)] sm:rounded-3xl sm:border sm:border-slate-300/90 sm:shadow-xl">
+        {/* Persistent Top Header with Instant Language Switcher */}
+        <header className="sticky top-0 z-20 border-b-2 border-slate-300 bg-white/95 px-4 py-3 backdrop-blur sm:rounded-t-3xl">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              {step !== "language" ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAudio();
+                    setStep(step === "result" ? "selector" : "language");
+                  }}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-slate-300 bg-slate-100 text-slate-900 active:bg-slate-200"
+                  aria-label={t(lang, "change_selection")}
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </button>
+              ) : (
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-800 text-white">
+                  <Sprout className="h-6 w-6" aria-hidden="true" />
+                </div>
+              )}
+              <div className="min-w-0">
+                <h1 className="text-base font-extrabold leading-snug text-slate-950">
+                  {t(lang, "app_name")}
+                </h1>
+                <p className="text-[11px] font-semibold leading-snug text-slate-600">
+                  {t(lang, "app_tagline")}
+                </p>
               </div>
-            )}
-            <div>
-              <h1 className="text-base font-extrabold leading-tight text-slate-950">
-                {t(lang, "app_name")}
-              </h1>
-              <p className="text-[11px] font-semibold text-slate-600">
-                {t(lang, "app_tagline")}
-              </p>
             </div>
-          </div>
 
-          {/* Language Switcher — always accessible without losing selection */}
-          <div
-            className="flex items-center rounded-xl border-2 border-slate-300 bg-slate-100 p-0.5"
-            role="group"
-            aria-label={t(lang, "change_language")}
-          >
-            {LANG_OPTIONS.map((opt) => (
-              <button
-                key={opt.code}
-                type="button"
-                onClick={() => handleLanguageChange(opt.code)}
-                className={`min-h-[38px] rounded-lg px-2.5 py-1 text-xs font-extrabold transition-colors ${
-                  lang === opt.code
-                    ? "bg-emerald-800 text-white shadow-sm"
-                    : "text-slate-800 hover:bg-slate-200"
-                }`}
-              >
-                {opt.code === "kn" ? "ಕನ್ನಡ" : opt.code === "hi" ? "हिन्दी" : "EN"}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1 space-y-4 px-4 py-5">
-        {/* Offline / Online indicator */}
-        {isOffline ? (
-          <div className="flex items-center gap-2 rounded-xl border-2 border-amber-700 bg-amber-100 px-3.5 py-2.5 text-xs font-bold text-amber-950">
-            <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{t(lang, "offline_badge")}</span>
-          </div>
-        ) : null}
-
-        {/* In-App Triggered Price Alert Banners */}
-        {triggeredBanners.map((b) => (
-          <div
-            key={b.id}
-            className="flex items-start justify-between gap-2 rounded-xl border-2 border-emerald-800 bg-emerald-100 px-3.5 py-3 text-xs font-bold text-emerald-950"
-          >
-            <div className="flex items-start gap-2">
-              <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-emerald-800" aria-hidden="true" />
-              <span>
-                {t(lang, "alert_triggered_banner", {
-                  crop: findCropName(b.crop_id),
-                  mandi: findMandiName(b.mandi_id),
-                  price: Math.round(b.current_price),
-                  target: Math.round(b.target_price),
-                })}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setTriggeredBanners((prev) => prev.filter((x) => x.id !== b.id))}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/80 text-slate-900"
-              aria-label={t(lang, "dismiss")}
+            {/* Language Switcher — always accessible without losing selection */}
+            <div
+              className="flex shrink-0 items-center rounded-xl border-2 border-slate-300 bg-slate-100 p-0.5"
+              role="group"
+              aria-label={t(lang, "change_language")}
             >
-              <X className="h-4 w-4" />
-            </button>
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => handleLanguageChange(opt.code)}
+                  className={`min-h-[38px] rounded-lg px-2 py-1 text-xs font-extrabold transition-colors ${
+                    lang === opt.code
+                      ? "bg-emerald-800 text-white shadow-sm"
+                      : "text-slate-800 hover:bg-slate-200"
+                  }`}
+                >
+                  {opt.code === "kn" ? "ಕನ್ನಡ" : opt.code === "hi" ? "हिन्दी" : "EN"}
+                </button>
+              ))}
+            </div>
           </div>
-        ))}
+        </header>
 
-        {/* Screen 1: Language Picker */}
-        {step === "language" && (
-          <section className="space-y-4">
-            <div className="rounded-2xl border-2 border-slate-300 bg-white p-5 shadow-sm">
-              <div className="flex items-center gap-2.5 text-emerald-900">
-                <Globe className="h-6 w-6" aria-hidden="true" />
-                <h2 className="text-xl font-extrabold text-slate-950">
-                  {t(lang, "pick_language_title")}
-                </h2>
+        <main className="flex-1 space-y-4 px-4 py-5">
+          {/* Offline / Online indicator */}
+          {isOffline ? (
+            <div className="flex items-center gap-2 rounded-xl border-2 border-amber-700 bg-amber-100 px-3.5 py-2.5 text-xs font-bold leading-snug text-amber-950">
+              <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t(lang, "offline_badge")}</span>
+            </div>
+          ) : null}
+
+          {/* In-App Triggered Price Alert Banners */}
+          {triggeredBanners.map((b) => (
+            <div
+              key={b.id}
+              className="flex items-start justify-between gap-2 rounded-xl border-2 border-emerald-800 bg-emerald-100 px-3.5 py-3 text-xs font-bold leading-relaxed text-emerald-950"
+            >
+              <div className="flex items-start gap-2">
+                <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-emerald-800" aria-hidden="true" />
+                <span>
+                  {t(lang, "alert_triggered_banner", {
+                    crop: findCropName(b.crop_id),
+                    mandi: findMandiName(b.mandi_id),
+                    price: Math.round(b.current_price),
+                    target: Math.round(b.target_price),
+                  })}
+                </span>
               </div>
-              <p className="mt-1 text-sm font-medium text-slate-700">
-                {t(lang, "pick_language_subtitle")}
-              </p>
+              <button
+                type="button"
+                onClick={() => setTriggeredBanners((prev) => prev.filter((x) => x.id !== b.id))}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/80 text-slate-900"
+                aria-label={t(lang, "dismiss")}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          ))}
 
-              <div className="mt-5 space-y-3">
-                {LANG_OPTIONS.map((opt) => {
-                  const selected = lang === opt.code;
-                  return (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => handleSelectLanguageScreen(opt.code)}
-                      className={`flex min-h-[64px] w-full items-center justify-between rounded-2xl border-2 px-5 py-4 text-left transition-all active:scale-[0.99] ${
-                        selected
-                          ? "border-emerald-800 bg-emerald-50 shadow-sm"
-                          : "border-slate-300 bg-slate-50 hover:border-slate-500"
-                      }`}
-                    >
-                      <div>
-                        <div className="text-xl font-extrabold text-slate-950">
-                          {opt.native}
-                        </div>
-                        <div className="text-xs font-semibold text-slate-600">
-                          {opt.english}
-                        </div>
-                      </div>
-                      <span
-                        className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${
+          {/* Screen 1: Language Picker */}
+          {step === "language" && (
+            <section className="space-y-4">
+              <div className="rounded-2xl border-2 border-slate-300 bg-white p-5 shadow-sm">
+                <div className="flex items-center gap-2.5 text-emerald-900">
+                  <Globe className="h-6 w-6 shrink-0" aria-hidden="true" />
+                  <h2 className="text-xl font-extrabold leading-snug text-slate-950">
+                    {t(lang, "pick_language_title")}
+                  </h2>
+                </div>
+                <p className="mt-1 text-sm font-medium leading-relaxed text-slate-700">
+                  {t(lang, "pick_language_subtitle")}
+                </p>
+
+                <div className="mt-5 space-y-3">
+                  {LANG_OPTIONS.map((opt) => {
+                    const selected = lang === opt.code;
+                    return (
+                      <button
+                        key={opt.code}
+                        type="button"
+                        onClick={() => handleSelectLanguageScreen(opt.code)}
+                        className={`flex min-h-[64px] w-full items-center justify-between rounded-2xl border-2 px-5 py-4 text-left transition-all active:scale-[0.99] ${
                           selected
-                            ? "border-emerald-800 bg-emerald-800 text-white"
-                            : "border-slate-400 bg-white"
+                            ? "border-emerald-800 bg-emerald-50 shadow-sm"
+                            : "border-slate-300 bg-slate-50 hover:border-slate-500"
                         }`}
                       >
-                        {selected ? <CheckCircle2 className="h-5 w-5" /> : null}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <div>
+                          <div className="text-xl font-extrabold leading-snug text-slate-950">
+                            {opt.native}
+                          </div>
+                          <div className="text-xs font-semibold text-slate-600">
+                            {opt.english}
+                          </div>
+                        </div>
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-full border-2 ${
+                            selected
+                              ? "border-emerald-800 bg-emerald-800 text-white"
+                              : "border-slate-400 bg-white"
+                          }`}
+                        >
+                          {selected ? <CheckCircle2 className="h-5 w-5" /> : null}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setStep("selector")}
+                  className="mt-5 flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-emerald-800 px-5 py-3.5 text-base font-extrabold leading-snug text-white shadow-sm active:bg-emerald-900"
+                >
+                  {t(lang, "continue_btn")}
+                </button>
               </div>
+            </section>
+          )}
 
-              <button
-                type="button"
-                onClick={() => setStep("selector")}
-                className="mt-5 flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-emerald-800 px-5 py-3.5 text-base font-extrabold text-white shadow-sm active:bg-emerald-900"
-              >
-                {t(lang, "continue_btn")}
-              </button>
-            </div>
-          </section>
-        )}
+          {/* Screen 2: Crop + State + Mandi Selector */}
+          {step === "selector" && (
+            <section className="space-y-4">
+              <div className="rounded-2xl border-2 border-slate-300 bg-white p-4 shadow-sm">
+                <h2 className="text-xl font-extrabold leading-snug text-slate-950">
+                  {t(lang, "selector_title")}
+                </h2>
+                <p className="mt-0.5 text-sm font-medium leading-relaxed text-slate-700">
+                  {t(lang, "selector_subtitle")}
+                </p>
 
-        {/* Screen 2: Crop + State + Mandi Selector */}
-        {step === "selector" && (
-          <section className="space-y-4">
-            <div className="rounded-2xl border-2 border-slate-300 bg-white p-4 shadow-sm">
-              <h2 className="text-xl font-extrabold text-slate-950">
-                {t(lang, "selector_title")}
-              </h2>
-              <p className="mt-0.5 text-sm font-medium text-slate-700">
-                {t(lang, "selector_subtitle")}
-              </p>
+                {loading && !indexData ? (
+                  <div className="py-10 text-center text-sm font-bold text-slate-700">
+                    {t(lang, "loading_data")}
+                  </div>
+                ) : loadError && !indexData ? (
+                  <div className="mt-4 rounded-xl border-2 border-rose-700 bg-rose-50 p-4 text-center">
+                    <AlertCircle className="mx-auto h-6 w-6 text-rose-800" />
+                    <p className="mt-2 text-sm font-bold leading-relaxed text-rose-950">
+                      {t(lang, "error_loading")}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={fetchIndexAndSummary}
+                      className="mt-3 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
+                    >
+                      <RefreshCw className="h-4 w-4" />
+                      {t(lang, "retry")}
+                    </button>
+                  </div>
+                ) : indexData ? (
+                  <div className="mt-4 space-y-5">
+                    {/* 1. Crop Picker */}
+                    <div>
+                      <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-slate-800">
+                        {t(lang, "step_crop")}
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {indexData.crops.map((crop) => {
+                          const active = selectedCrop === crop.id;
+                          return (
+                            <button
+                              key={crop.id}
+                              type="button"
+                              onClick={() => setSelectedCrop(crop.id)}
+                              className={`flex min-h-[64px] flex-col items-start justify-center rounded-xl border-2 px-3.5 py-2.5 text-left transition-all ${
+                                active
+                                  ? "border-emerald-800 bg-emerald-50 shadow-sm"
+                                  : "border-slate-300 bg-slate-50"
+                              }`}
+                            >
+                              <span className="text-base font-extrabold leading-snug text-slate-950">
+                                {localizedName(crop.name, lang)}
+                              </span>
+                              <span className="mt-0.5 text-[11px] font-semibold leading-snug text-slate-700">
+                                {t(lang, `perishability_${crop.perishability}`)}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-              {loading && !indexData ? (
-                <div className="py-10 text-center text-sm font-bold text-slate-700">
+                    {/* 2. State Picker */}
+                    <div>
+                      <label
+                        htmlFor="state-select"
+                        className="mb-2 block text-sm font-extrabold uppercase tracking-wide text-slate-800"
+                      >
+                        {t(lang, "step_state")}
+                      </label>
+                      <select
+                        id="state-select"
+                        value={selectedState}
+                        onChange={(e) => {
+                          const nextState = e.target.value;
+                          setSelectedState(nextState);
+                          const st = indexData.states.find((s) => s.id === nextState);
+                          if (st && st.mandis.length > 0) {
+                            setSelectedMandi(st.mandis[0].id);
+                          }
+                        }}
+                        className="min-h-[52px] w-full rounded-xl border-2 border-slate-400 bg-white px-3.5 text-base font-bold text-slate-950"
+                      >
+                        {indexData.states.map((st) => (
+                          <option key={st.id} value={st.id}>
+                            {localizedName(st.name, lang)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* 3. Mandi Picker */}
+                    <div>
+                      <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-slate-800">
+                        {t(lang, "step_mandi")}
+                      </h3>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {(activeStateObj?.mandis ?? []).map((mandi) => {
+                          const active = selectedMandi === mandi.id;
+                          return (
+                            <button
+                              key={mandi.id}
+                              type="button"
+                              onClick={() => setSelectedMandi(mandi.id)}
+                              className={`flex min-h-[56px] flex-col items-start justify-center rounded-xl border-2 px-3.5 py-2 text-left transition-all ${
+                                active
+                                  ? "border-emerald-800 bg-emerald-50 shadow-sm"
+                                  : "border-slate-300 bg-slate-50"
+                              }`}
+                            >
+                              <span className="text-base font-extrabold leading-snug text-slate-950">
+                                {localizedName(mandi.name, lang)}
+                              </span>
+                              <span className="mt-0.5 text-[11px] font-semibold leading-snug text-slate-600">
+                                {mandi.district}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleShowResult}
+                      className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-emerald-800 px-5 py-3.5 text-base font-extrabold leading-snug text-white shadow-md active:bg-emerald-900"
+                    >
+                      {t(lang, "show_advice_btn")}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          )}
+
+          {/* Screen 3: Result Screen */}
+          {step === "result" && (
+            <div className="space-y-4">
+              {loading && !seriesData ? (
+                <div className="rounded-2xl border-2 border-slate-300 bg-white p-8 text-center text-base font-bold text-slate-800">
                   {t(lang, "loading_data")}
                 </div>
-              ) : loadError && !indexData ? (
-                <div className="mt-4 rounded-xl border-2 border-rose-700 bg-rose-50 p-4 text-center">
-                  <AlertCircle className="mx-auto h-6 w-6 text-rose-800" />
-                  <p className="mt-2 text-sm font-bold text-rose-950">
+              ) : loadError && !seriesData ? (
+                <div className="rounded-2xl border-2 border-rose-700 bg-rose-50 p-6 text-center">
+                  <AlertCircle className="mx-auto h-7 w-7 text-rose-800" />
+                  <p className="mt-2 text-sm font-bold leading-relaxed text-rose-950">
                     {t(lang, "error_loading")}
                   </p>
                   <button
                     type="button"
-                    onClick={fetchIndexAndSummary}
+                    onClick={() => loadSeries(selectedCrop, selectedMandi)}
                     className="mt-3 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
                   >
                     <RefreshCw className="h-4 w-4" />
                     {t(lang, "retry")}
                   </button>
                 </div>
-              ) : indexData ? (
-                <div className="mt-4 space-y-5">
-                  {/* 1. Crop Picker */}
-                  <div>
-                    <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-slate-800">
-                      {t(lang, "step_crop")}
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {indexData.crops.map((crop) => {
-                        const active = selectedCrop === crop.id;
-                        return (
-                          <button
-                            key={crop.id}
-                            type="button"
-                            onClick={() => setSelectedCrop(crop.id)}
-                            className={`flex min-h-[64px] flex-col items-start justify-center rounded-xl border-2 px-3.5 py-2.5 text-left transition-all ${
-                              active
-                                ? "border-emerald-800 bg-emerald-50 shadow-sm"
-                                : "border-slate-300 bg-slate-50"
-                            }`}
-                          >
-                            <span className="text-base font-extrabold text-slate-950">
-                              {localizedName(crop.name, lang)}
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-700">
-                              {t(lang, `perishability_${crop.perishability}`)}
-                            </span>
-                          </button>
-                        );
-                      })}
+              ) : seriesData ? (
+                <>
+                  <AdviceCard
+                    advice={seriesData.advice}
+                    cropName={localizedName(seriesData.crop.name, lang)}
+                    mandiName={localizedName(seriesData.mandi.name, lang)}
+                    currentPrice={seriesData.current_price}
+                    change7dPct={seriesData.change_7d_pct}
+                    nearbyMandis={seriesData.nearby_mandis}
+                    lang={lang}
+                    isPlaying={isPlaying}
+                    onToggleAudio={handleToggleAudio}
+                  />
+
+                  <PriceChart
+                    history={seriesData.history}
+                    forecast={seriesData.forecast}
+                    lang={lang}
+                  />
+
+                  <NearbyMandisList mandis={seriesData.nearby_mandis} lang={lang} />
+
+                  <BacktestPanel backtest={seriesData.backtest} lang={lang} />
+
+                  <PriceAlertCard
+                    cropId={seriesData.crop.id}
+                    cropName={localizedName(seriesData.crop.name, lang)}
+                    mandiId={seriesData.mandi.id}
+                    mandiName={localizedName(seriesData.mandi.name, lang)}
+                    stateId={seriesData.state.id}
+                    currentPrice={seriesData.current_price}
+                    lang={lang}
+                    existingAlert={alerts[`${seriesData.crop.id}_${seriesData.mandi.id}`] ?? null}
+                    onSaveAlert={handleSaveAlert}
+                  />
+
+                  {/* Required Data Source & Last Updated Metadata */}
+                  <footer className="rounded-2xl border-2 border-slate-300 bg-slate-100 p-3.5 text-xs font-semibold leading-relaxed text-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Database className="h-4 w-4 shrink-0 text-slate-700" aria-hidden="true" />
+                        <span>
+                          {t(lang, "source_label")}:{" "}
+                          {t(lang, `source_${seriesData.data_source}`)}
+                        </span>
+                      </div>
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${
+                          seriesData.data_source === "agmarknet_live"
+                            ? "border-emerald-700 bg-emerald-100 text-emerald-900"
+                            : "border-amber-700 bg-amber-100 text-amber-950"
+                        }`}
+                      >
+                        {seriesData.data_source === "agmarknet_live"
+                          ? t(lang, "source_live_badge")
+                          : t(lang, "source_demo_badge")}
+                      </span>
                     </div>
-                  </div>
-
-                  {/* 2. State Picker */}
-                  <div>
-                    <label
-                      htmlFor="state-select"
-                      className="mb-2 block text-sm font-extrabold uppercase tracking-wide text-slate-800"
-                    >
-                      {t(lang, "step_state")}
-                    </label>
-                    <select
-                      id="state-select"
-                      value={selectedState}
-                      onChange={(e) => {
-                        const nextState = e.target.value;
-                        setSelectedState(nextState);
-                        const st = indexData.states.find((s) => s.id === nextState);
-                        if (st && st.mandis.length > 0) {
-                          setSelectedMandi(st.mandis[0].id);
-                        }
-                      }}
-                      className="min-h-[52px] w-full rounded-xl border-2 border-slate-400 bg-white px-3.5 text-base font-bold text-slate-950"
-                    >
-                      {indexData.states.map((st) => (
-                        <option key={st.id} value={st.id}>
-                          {localizedName(st.name, lang)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* 3. Mandi Picker */}
-                  <div>
-                    <h3 className="mb-2 text-sm font-extrabold uppercase tracking-wide text-slate-800">
-                      {t(lang, "step_mandi")}
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      {(activeStateObj?.mandis ?? []).map((mandi) => {
-                        const active = selectedMandi === mandi.id;
-                        return (
-                          <button
-                            key={mandi.id}
-                            type="button"
-                            onClick={() => setSelectedMandi(mandi.id)}
-                            className={`flex min-h-[56px] flex-col items-start justify-center rounded-xl border-2 px-3.5 py-2 text-left transition-all ${
-                              active
-                                ? "border-emerald-800 bg-emerald-50 shadow-sm"
-                                : "border-slate-300 bg-slate-50"
-                            }`}
-                          >
-                            <span className="text-base font-extrabold text-slate-950">
-                              {localizedName(mandi.name, lang)}
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-600">
-                              {mandi.district}
-                            </span>
-                          </button>
-                        );
-                      })}
+                    <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-slate-700">
+                      <span>
+                        {t(lang, "price_date")}: {seriesData.latest_price_date}
+                      </span>
+                      <span>
+                        {t(lang, "last_updated")}: {formatTimestamp(seriesData.last_updated)}
+                      </span>
                     </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleShowResult}
-                    className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-emerald-800 px-5 py-3.5 text-base font-extrabold text-white shadow-md active:bg-emerald-900"
-                  >
-                    {t(lang, "show_advice_btn")}
-                  </button>
-                </div>
+                  </footer>
+                </>
               ) : null}
             </div>
-          </section>
-        )}
-
-        {/* Screen 3: Result Screen */}
-        {step === "result" && (
-          <div className="space-y-4">
-            {loading && !seriesData ? (
-              <div className="rounded-2xl border-2 border-slate-300 bg-white p-8 text-center text-base font-bold text-slate-800">
-                {t(lang, "loading_data")}
-              </div>
-            ) : loadError && !seriesData ? (
-              <div className="rounded-2xl border-2 border-rose-700 bg-rose-50 p-6 text-center">
-                <AlertCircle className="mx-auto h-7 w-7 text-rose-800" />
-                <p className="mt-2 text-sm font-bold text-rose-950">
-                  {t(lang, "error_loading")}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => loadSeries(selectedCrop, selectedMandi)}
-                  className="mt-3 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
-                >
-                  <RefreshCw className="h-4 w-4" />
-                  {t(lang, "retry")}
-                </button>
-              </div>
-            ) : seriesData ? (
-              <>
-                <AdviceCard
-                  advice={seriesData.advice}
-                  cropName={localizedName(seriesData.crop.name, lang)}
-                  mandiName={localizedName(seriesData.mandi.name, lang)}
-                  currentPrice={seriesData.current_price}
-                  change7dPct={seriesData.change_7d_pct}
-                  lang={lang}
-                  isPlaying={isPlaying}
-                  onToggleAudio={handleToggleAudio}
-                />
-
-                <PriceChart
-                  history={seriesData.history}
-                  forecast={seriesData.forecast}
-                  lang={lang}
-                />
-
-                <NearbyMandisList mandis={seriesData.nearby_mandis} lang={lang} />
-
-                <BacktestPanel backtest={seriesData.backtest} lang={lang} />
-
-                <PriceAlertCard
-                  cropId={seriesData.crop.id}
-                  cropName={localizedName(seriesData.crop.name, lang)}
-                  mandiId={seriesData.mandi.id}
-                  mandiName={localizedName(seriesData.mandi.name, lang)}
-                  stateId={seriesData.state.id}
-                  currentPrice={seriesData.current_price}
-                  lang={lang}
-                  existingAlert={alerts[`${seriesData.crop.id}_${seriesData.mandi.id}`] ?? null}
-                  onSaveAlert={handleSaveAlert}
-                />
-
-                {/* Required Data Source & Last Updated Metadata */}
-                <footer className="rounded-2xl border-2 border-slate-300 bg-slate-100 p-3.5 text-xs font-semibold text-slate-800">
-                  <div className="flex items-center gap-2">
-                    <Database className="h-4 w-4 shrink-0 text-slate-700" aria-hidden="true" />
-                    <span>
-                      {t(lang, "source_label")}:{" "}
-                      {t(lang, `source_${seriesData.data_source}`)}
-                    </span>
-                  </div>
-                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-slate-700">
-                    <span>
-                      {t(lang, "price_date")}: {seriesData.latest_price_date}
-                    </span>
-                    <span>
-                      {t(lang, "last_updated")}: {formatTimestamp(seriesData.last_updated)}
-                    </span>
-                  </div>
-                </footer>
-              </>
-            ) : null}
-          </div>
-        )}
-      </main>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

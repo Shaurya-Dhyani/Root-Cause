@@ -51,6 +51,7 @@ def build_spoken_text(series: dict[str, Any], lang_code: str, strings: dict[str,
         reason_template,
         days=advice["horizon_days"],
         pct=f"{abs(float(advice['expected_change_pct'])):.1f}",
+        peak=int(round(float(advice["peak_price"]))),
     )
 
     # Spoken opening with crop, mandi, and today's price
