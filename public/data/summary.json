@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T07:51:04.423786+00:00",
+  "generated_at": "2026-11-26T09:26:02.652647+00:00",
   "latest_price_date": "2026-11-26",
-  "data_source": "seed_fallback",
+  "data_source": "seed_demo",
   "prices": {
     "ragi_tumkur": {
       "crop_id": "ragi",
@@ -171,7 +171,7 @@
       "latest_price_date": "2026-11-26",
       "change_7d_pct": -2.65,
       "action": "SELL_NOW",
-      "confidence": "High"
+      "confidence": "Medium"
     },
     "tomato_mysuru": {
       "crop_id": "tomato",
