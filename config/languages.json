@@ -1,0 +1,26 @@
+{
+  "default_language": "kn",
+  "languages": [
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "native_name": "ಕನ್ನಡ",
+      "tts_voice": "kn-IN-SapnaNeural",
+      "speech_lang": "kn-IN"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native_name": "हिन्दी",
+      "tts_voice": "hi-IN-SwaraNeural",
+      "speech_lang": "hi-IN"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "tts_voice": "en-IN-NeerjaNeural",
+      "speech_lang": "en-IN"
+    }
+  ]
+}

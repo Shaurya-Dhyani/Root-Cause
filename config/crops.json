@@ -1,0 +1,89 @@
+{
+  "crops": [
+    {
+      "id": "ragi",
+      "name": {
+        "en": "Ragi (Finger Millet)",
+        "kn": "ರಾಗಿ",
+        "hi": "रागी"
+      },
+      "agmarknet_names": ["Ragi (Finger Millet)", "Ragi"],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 30,
+      "forecast_horizon_days": 28,
+      "min_price_inr": 2200,
+      "max_price_inr": 5200,
+      "base_price_inr": 3650,
+      "icon": "wheat"
+    },
+    {
+      "id": "wheat",
+      "name": {
+        "en": "Wheat",
+        "kn": "ಗೋಧಿ",
+        "hi": "गेहूँ"
+      },
+      "agmarknet_names": ["Wheat", "Wheat Atta"],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 30,
+      "forecast_horizon_days": 28,
+      "min_price_inr": 1800,
+      "max_price_inr": 4200,
+      "base_price_inr": 2650,
+      "icon": "sprout"
+    },
+    {
+      "id": "onion",
+      "name": {
+        "en": "Onion",
+        "kn": "ಈರುಳ್ಳಿ",
+        "hi": "प्याज"
+      },
+      "agmarknet_names": ["Onion", "Onion Green"],
+      "unit": "INR/quintal",
+      "perishability": "semi_perishable",
+      "max_hold_days": 10,
+      "forecast_horizon_days": 14,
+      "min_price_inr": 600,
+      "max_price_inr": 6500,
+      "base_price_inr": 2400,
+      "icon": "circle-dot"
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "kn": "ಟೊಮೆಟೊ",
+        "hi": "टमाटर"
+      },
+      "agmarknet_names": ["Tomato"],
+      "unit": "INR/quintal",
+      "perishability": "perishable",
+      "max_hold_days": 4,
+      "forecast_horizon_days": 14,
+      "min_price_inr": 400,
+      "max_price_inr": 8000,
+      "base_price_inr": 1950,
+      "icon": "apple"
+    },
+    {
+      "id": "coconut",
+      "name": {
+        "en": "Coconut",
+        "kn": "ತೆಂಗಿನಕಾಯಿ",
+        "hi": "नारियल"
+      },
+      "agmarknet_names": ["Coconut", "Tender Coconut", "Copra"],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 21,
+      "forecast_horizon_days": 21,
+      "min_price_inr": 1800,
+      "max_price_inr": 6500,
+      "base_price_inr": 3400,
+      "icon": "nut"
+    }
+  ]
+}

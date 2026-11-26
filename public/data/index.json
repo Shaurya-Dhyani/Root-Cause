@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-11-26T05:43:56.915392+00:00",
+  "latest_price_date": "2026-11-26",
+  "data_source": "seed_demo",
+  "demo_mode": true,
+  "languages": [
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "native_name": "ಕನ್ನಡ",
+      "tts_voice": "kn-IN-SapnaNeural",
+      "speech_lang": "kn-IN"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "native_name": "हिन्दी",
+      "tts_voice": "hi-IN-SwaraNeural",
+      "speech_lang": "hi-IN"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "native_name": "English",
+      "tts_voice": "en-IN-NeerjaNeural",
+      "speech_lang": "en-IN"
+    }
+  ],
+  "default_language": "kn",
+  "crops": [
+    {
+      "id": "ragi",
+      "name": {
+        "en": "Ragi (Finger Millet)",
+        "kn": "ರಾಗಿ",
+        "hi": "रागी"
+      },
+      "agmarknet_names": [
+        "Ragi (Finger Millet)",
+        "Ragi"
+      ],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 30,
+      "forecast_horizon_days": 28,
+      "min_price_inr": 2200,
+      "max_price_inr": 5200,
+      "base_price_inr": 3650,
+      "icon": "wheat"
+    },
+    {
+      "id": "wheat",
+      "name": {
+        "en": "Wheat",
+        "kn": "ಗೋಧಿ",
+        "hi": "गेहूँ"
+      },
+      "agmarknet_names": [
+        "Wheat",
+        "Wheat Atta"
+      ],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 30,
+      "forecast_horizon_days": 28,
+      "min_price_inr": 1800,
+      "max_price_inr": 4200,
+      "base_price_inr": 2650,
+      "icon": "sprout"
+    },
+    {
+      "id": "onion",
+      "name": {
+        "en": "Onion",
+        "kn": "ಈರುಳ್ಳಿ",
+        "hi": "प्याज"
+      },
+      "agmarknet_names": [
+        "Onion",
+        "Onion Green"
+      ],
+      "unit": "INR/quintal",
+      "perishability": "semi_perishable",
+      "max_hold_days": 10,
+      "forecast_horizon_days": 14,
+      "min_price_inr": 600,
+      "max_price_inr": 6500,
+      "base_price_inr": 2400,
+      "icon": "circle-dot"
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "kn": "ಟೊಮೆಟೊ",
+        "hi": "टमाटर"
+      },
+      "agmarknet_names": [
+        "Tomato"
+      ],
+      "unit": "INR/quintal",
+      "perishability": "perishable",
+      "max_hold_days": 4,
+      "forecast_horizon_days": 14,
+      "min_price_inr": 400,
+      "max_price_inr": 8000,
+      "base_price_inr": 1950,
+      "icon": "apple"
+    },
+    {
+      "id": "coconut",
+      "name": {
+        "en": "Coconut",
+        "kn": "ತೆಂಗಿನಕಾಯಿ",
+        "hi": "नारियल"
+      },
+      "agmarknet_names": [
+        "Coconut",
+        "Tender Coconut",
+        "Copra"
+      ],
+      "unit": "INR/quintal",
+      "perishability": "storable",
+      "max_hold_days": 21,
+      "forecast_horizon_days": 21,
+      "min_price_inr": 1800,
+      "max_price_inr": 6500,
+      "base_price_inr": 3400,
+      "icon": "nut"
+    }
+  ],
+  "states": [
+    {
+      "id": "karnataka",
+      "name": {
+        "en": "Karnataka",
+        "kn": "ಕರ್ನಾಟಕ",
+        "hi": "कर्नाटक"
+      },
+      "agmarknet_state": "Karnataka",
+      "mandis": [
+        {
+          "id": "tumkur",
+          "name": {
+            "en": "Tumkur",
+            "kn": "ತುಮಕೂರು",
+            "hi": "तुमकुर"
+          },
+          "district": "Tumakuru",
+          "agmarknet_markets": [
+            "Tumkur",
+            "Tumakuru",
+            "Tiptur"
+          ],
+          "lat": 13.3379,
+          "lon": 77.1173
+        },
+        {
+          "id": "bengaluru",
+          "name": {
+            "en": "Bengaluru",
+            "kn": "ಬೆಂಗಳೂರು",
+            "hi": "बेंगलुरु"
+          },
+          "district": "Bengaluru Urban",
+          "agmarknet_markets": [
+            "Bangalore",
+            "Bengaluru",
+            "Binny Mill (F&V), Bangalore"
+          ],
+          "lat": 12.9716,
+          "lon": 77.5946
+        },
+        {
+          "id": "mysuru",
+          "name": {
+            "en": "Mysuru",
+            "kn": "ಮೈಸೂರು",
+            "hi": "मैसूर"
+          },
+          "district": "Mysuru",
+          "agmarknet_markets": [
+            "Mysore",
+            "Mysuru",
+            "Mysore (Bandipalya)"
+          ],
+          "lat": 12.2958,
+          "lon": 76.6394
+        },
+        {
+          "id": "hassan",
+          "name": {
+            "en": "Hassan",
+            "kn": "ಹಾಸನ",
+            "hi": "हासन"
+          },
+          "district": "Hassan",
+          "agmarknet_markets": [
+            "Hassan",
+            "Arasikere"
+          ],
+          "lat": 13.0033,
+          "lon": 76.1004
+        },
+        {
+          "id": "mandya",
+          "name": {
+            "en": "Mandya",
+            "kn": "ಮಂಡ್ಯ",
+            "hi": "मंड्या"
+          },
+          "district": "Mandya",
+          "agmarknet_markets": [
+            "Mandya",
+            "Maddur"
+          ],
+          "lat": 12.5218,
+          "lon": 76.8951
+        }
+      ]
+    }
+  ]
+}

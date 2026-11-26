@@ -1,0 +1,867 @@
+{
+  "id": "onion_tumkur",
+  "crop": {
+    "id": "onion",
+    "name": {
+      "en": "Onion",
+      "kn": "ಈರುಳ್ಳಿ",
+      "hi": "प्याज"
+    },
+    "agmarknet_names": [
+      "Onion",
+      "Onion Green"
+    ],
+    "unit": "INR/quintal",
+    "perishability": "semi_perishable",
+    "max_hold_days": 10,
+    "forecast_horizon_days": 14,
+    "min_price_inr": 600,
+    "max_price_inr": 6500,
+    "base_price_inr": 2400,
+    "icon": "circle-dot"
+  },
+  "state": {
+    "id": "karnataka",
+    "name": {
+      "en": "Karnataka",
+      "kn": "ಕರ್ನಾಟಕ",
+      "hi": "कर्नाटक"
+    }
+  },
+  "mandi": {
+    "id": "tumkur",
+    "name": {
+      "en": "Tumkur",
+      "kn": "ತುಮಕೂರು",
+      "hi": "तुमकुर"
+    },
+    "district": "Tumakuru",
+    "agmarknet_markets": [
+      "Tumkur",
+      "Tumakuru",
+      "Tiptur"
+    ],
+    "lat": 13.3379,
+    "lon": 77.1173
+  },
+  "last_updated": "2026-11-26T05:43:56.915392+00:00",
+  "latest_price_date": "2026-11-26",
+  "data_source": "seed_demo",
+  "current_price": 2925.0,
+  "change_7d_pct": -0.85,
+  "history": [
+    {
+      "date": "2026-08-22",
+      "price": 2300.0,
+      "min_price": 2160.0,
+      "max_price": 2440.0
+    },
+    {
+      "date": "2026-08-24",
+      "price": 2435.0,
+      "min_price": 2290.0,
+      "max_price": 2580.0
+    },
+    {
+      "date": "2026-08-25",
+      "price": 2640.0,
+      "min_price": 2480.0,
+      "max_price": 2800.0
+    },
+    {
+      "date": "2026-08-26",
+      "price": 2575.0,
+      "min_price": 2420.0,
+      "max_price": 2730.0
+    },
+    {
+      "date": "2026-08-27",
+      "price": 2620.0,
+      "min_price": 2465.0,
+      "max_price": 2775.0
+    },
+    {
+      "date": "2026-08-28",
+      "price": 2475.0,
+      "min_price": 2325.0,
+      "max_price": 2625.0
+    },
+    {
+      "date": "2026-08-29",
+      "price": 2455.0,
+      "min_price": 2310.0,
+      "max_price": 2600.0
+    },
+    {
+      "date": "2026-08-31",
+      "price": 2590.0,
+      "min_price": 2435.0,
+      "max_price": 2745.0
+    },
+    {
+      "date": "2026-09-01",
+      "price": 2660.0,
+      "min_price": 2500.0,
+      "max_price": 2820.0
+    },
+    {
+      "date": "2026-09-02",
+      "price": 2600.0,
+      "min_price": 2445.0,
+      "max_price": 2755.0
+    },
+    {
+      "date": "2026-09-03",
+      "price": 2635.0,
+      "min_price": 2475.0,
+      "max_price": 2795.0
+    },
+    {
+      "date": "2026-09-04",
+      "price": 2690.0,
+      "min_price": 2530.0,
+      "max_price": 2850.0
+    },
+    {
+      "date": "2026-09-05",
+      "price": 2545.0,
+      "min_price": 2390.0,
+      "max_price": 2700.0
+    },
+    {
+      "date": "2026-09-06",
+      "price": 2580.0,
+      "min_price": 2425.0,
+      "max_price": 2735.0
+    },
+    {
+      "date": "2026-09-07",
+      "price": 2595.0,
+      "min_price": 2440.0,
+      "max_price": 2750.0
+    },
+    {
+      "date": "2026-09-08",
+      "price": 2640.0,
+      "min_price": 2480.0,
+      "max_price": 2800.0
+    },
+    {
+      "date": "2026-09-09",
+      "price": 2700.0,
+      "min_price": 2540.0,
+      "max_price": 2860.0
+    },
+    {
+      "date": "2026-09-10",
+      "price": 2605.0,
+      "min_price": 2450.0,
+      "max_price": 2760.0
+    },
+    {
+      "date": "2026-09-11",
+      "price": 2520.0,
+      "min_price": 2370.0,
+      "max_price": 2670.0
+    },
+    {
+      "date": "2026-09-12",
+      "price": 2480.0,
+      "min_price": 2330.0,
+      "max_price": 2630.0
+    },
+    {
+      "date": "2026-09-13",
+      "price": 2510.0,
+      "min_price": 2360.0,
+      "max_price": 2660.0
+    },
+    {
+      "date": "2026-09-14",
+      "price": 2480.0,
+      "min_price": 2330.0,
+      "max_price": 2630.0
+    },
+    {
+      "date": "2026-09-15",
+      "price": 2485.0,
+      "min_price": 2335.0,
+      "max_price": 2635.0
+    },
+    {
+      "date": "2026-09-16",
+      "price": 2570.0,
+      "min_price": 2415.0,
+      "max_price": 2725.0
+    },
+    {
+      "date": "2026-09-17",
+      "price": 2475.0,
+      "min_price": 2325.0,
+      "max_price": 2625.0
+    },
+    {
+      "date": "2026-09-18",
+      "price": 2335.0,
+      "min_price": 2195.0,
+      "max_price": 2475.0
+    },
+    {
+      "date": "2026-09-19",
+      "price": 2420.0,
+      "min_price": 2275.0,
+      "max_price": 2565.0
+    },
+    {
+      "date": "2026-09-21",
+      "price": 2510.0,
+      "min_price": 2360.0,
+      "max_price": 2660.0
+    },
+    {
+      "date": "2026-09-22",
+      "price": 2635.0,
+      "min_price": 2475.0,
+      "max_price": 2795.0
+    },
+    {
+      "date": "2026-09-23",
+      "price": 2685.0,
+      "min_price": 2525.0,
+      "max_price": 2845.0
+    },
+    {
+      "date": "2026-09-24",
+      "price": 2700.0,
+      "min_price": 2540.0,
+      "max_price": 2860.0
+    },
+    {
+      "date": "2026-09-25",
+      "price": 2670.0,
+      "min_price": 2510.0,
+      "max_price": 2830.0
+    },
+    {
+      "date": "2026-09-26",
+      "price": 2395.0,
+      "min_price": 2250.0,
+      "max_price": 2540.0
+    },
+    {
+      "date": "2026-09-27",
+      "price": 2510.0,
+      "min_price": 2360.0,
+      "max_price": 2660.0
+    },
+    {
+      "date": "2026-09-28",
+      "price": 2565.0,
+      "min_price": 2410.0,
+      "max_price": 2720.0
+    },
+    {
+      "date": "2026-09-29",
+      "price": 2660.0,
+      "min_price": 2500.0,
+      "max_price": 2820.0
+    },
+    {
+      "date": "2026-09-30",
+      "price": 2755.0,
+      "min_price": 2590.0,
+      "max_price": 2920.0
+    },
+    {
+      "date": "2026-10-01",
+      "price": 2715.0,
+      "min_price": 2550.0,
+      "max_price": 2880.0
+    },
+    {
+      "date": "2026-10-02",
+      "price": 2760.0,
+      "min_price": 2595.0,
+      "max_price": 2925.0
+    },
+    {
+      "date": "2026-10-03",
+      "price": 2770.0,
+      "min_price": 2605.0,
+      "max_price": 2935.0
+    },
+    {
+      "date": "2026-10-05",
+      "price": 2780.0,
+      "min_price": 2615.0,
+      "max_price": 2945.0
+    },
+    {
+      "date": "2026-10-06",
+      "price": 2580.0,
+      "min_price": 2425.0,
+      "max_price": 2735.0
+    },
+    {
+      "date": "2026-10-07",
+      "price": 2625.0,
+      "min_price": 2465.0,
+      "max_price": 2785.0
+    },
+    {
+      "date": "2026-10-08",
+      "price": 2520.0,
+      "min_price": 2370.0,
+      "max_price": 2670.0
+    },
+    {
+      "date": "2026-10-09",
+      "price": 2535.0,
+      "min_price": 2385.0,
+      "max_price": 2685.0
+    },
+    {
+      "date": "2026-10-10",
+      "price": 2545.0,
+      "min_price": 2390.0,
+      "max_price": 2700.0
+    },
+    {
+      "date": "2026-10-11",
+      "price": 2695.0,
+      "min_price": 2535.0,
+      "max_price": 2855.0
+    },
+    {
+      "date": "2026-10-12",
+      "price": 2740.0,
+      "min_price": 2575.0,
+      "max_price": 2905.0
+    },
+    {
+      "date": "2026-10-13",
+      "price": 2975.0,
+      "min_price": 2795.0,
+      "max_price": 3155.0
+    },
+    {
+      "date": "2026-10-14",
+      "price": 2945.0,
+      "min_price": 2770.0,
+      "max_price": 3120.0
+    },
+    {
+      "date": "2026-10-15",
+      "price": 2750.0,
+      "min_price": 2585.0,
+      "max_price": 2915.0
+    },
+    {
+      "date": "2026-10-16",
+      "price": 2635.0,
+      "min_price": 2475.0,
+      "max_price": 2795.0
+    },
+    {
+      "date": "2026-10-17",
+      "price": 2580.0,
+      "min_price": 2425.0,
+      "max_price": 2735.0
+    },
+    {
+      "date": "2026-10-19",
+      "price": 2610.0,
+      "min_price": 2455.0,
+      "max_price": 2765.0
+    },
+    {
+      "date": "2026-10-20",
+      "price": 2690.0,
+      "min_price": 2530.0,
+      "max_price": 2850.0
+    },
+    {
+      "date": "2026-10-21",
+      "price": 2730.0,
+      "min_price": 2565.0,
+      "max_price": 2895.0
+    },
+    {
+      "date": "2026-10-22",
+      "price": 2680.0,
+      "min_price": 2520.0,
+      "max_price": 2840.0
+    },
+    {
+      "date": "2026-10-23",
+      "price": 2710.0,
+      "min_price": 2545.0,
+      "max_price": 2875.0
+    },
+    {
+      "date": "2026-10-24",
+      "price": 2720.0,
+      "min_price": 2555.0,
+      "max_price": 2885.0
+    },
+    {
+      "date": "2026-10-26",
+      "price": 2765.0,
+      "min_price": 2600.0,
+      "max_price": 2930.0
+    },
+    {
+      "date": "2026-10-27",
+      "price": 2925.0,
+      "min_price": 2750.0,
+      "max_price": 3100.0
+    },
+    {
+      "date": "2026-10-28",
+      "price": 2800.0,
+      "min_price": 2630.0,
+      "max_price": 2970.0
+    },
+    {
+      "date": "2026-10-29",
+      "price": 2665.0,
+      "min_price": 2505.0,
+      "max_price": 2825.0
+    },
+    {
+      "date": "2026-10-30",
+      "price": 2545.0,
+      "min_price": 2390.0,
+      "max_price": 2700.0
+    },
+    {
+      "date": "2026-10-31",
+      "price": 2565.0,
+      "min_price": 2410.0,
+      "max_price": 2720.0
+    },
+    {
+      "date": "2026-11-02",
+      "price": 2645.0,
+      "min_price": 2485.0,
+      "max_price": 2805.0
+    },
+    {
+      "date": "2026-11-03",
+      "price": 2720.0,
+      "min_price": 2555.0,
+      "max_price": 2885.0
+    },
+    {
+      "date": "2026-11-04",
+      "price": 2765.0,
+      "min_price": 2600.0,
+      "max_price": 2930.0
+    },
+    {
+      "date": "2026-11-05",
+      "price": 2805.0,
+      "min_price": 2635.0,
+      "max_price": 2975.0
+    },
+    {
+      "date": "2026-11-06",
+      "price": 2710.0,
+      "min_price": 2545.0,
+      "max_price": 2875.0
+    },
+    {
+      "date": "2026-11-07",
+      "price": 2645.0,
+      "min_price": 2485.0,
+      "max_price": 2805.0
+    },
+    {
+      "date": "2026-11-08",
+      "price": 2645.0,
+      "min_price": 2485.0,
+      "max_price": 2805.0
+    },
+    {
+      "date": "2026-11-09",
+      "price": 2840.0,
+      "min_price": 2670.0,
+      "max_price": 3010.0
+    },
+    {
+      "date": "2026-11-10",
+      "price": 2905.0,
+      "min_price": 2730.0,
+      "max_price": 3080.0
+    },
+    {
+      "date": "2026-11-11",
+      "price": 2860.0,
+      "min_price": 2690.0,
+      "max_price": 3030.0
+    },
+    {
+      "date": "2026-11-12",
+      "price": 2930.0,
+      "min_price": 2755.0,
+      "max_price": 3105.0
+    },
+    {
+      "date": "2026-11-13",
+      "price": 2795.0,
+      "min_price": 2625.0,
+      "max_price": 2965.0
+    },
+    {
+      "date": "2026-11-14",
+      "price": 2870.0,
+      "min_price": 2700.0,
+      "max_price": 3040.0
+    },
+    {
+      "date": "2026-11-15",
+      "price": 2860.0,
+      "min_price": 2690.0,
+      "max_price": 3030.0
+    },
+    {
+      "date": "2026-11-16",
+      "price": 2780.0,
+      "min_price": 2615.0,
+      "max_price": 2945.0
+    },
+    {
+      "date": "2026-11-17",
+      "price": 3050.0,
+      "min_price": 2865.0,
+      "max_price": 3235.0
+    },
+    {
+      "date": "2026-11-18",
+      "price": 3055.0,
+      "min_price": 2870.0,
+      "max_price": 3240.0
+    },
+    {
+      "date": "2026-11-19",
+      "price": 2950.0,
+      "min_price": 2775.0,
+      "max_price": 3125.0
+    },
+    {
+      "date": "2026-11-20",
+      "price": 2940.0,
+      "min_price": 2765.0,
+      "max_price": 3115.0
+    },
+    {
+      "date": "2026-11-21",
+      "price": 2920.0,
+      "min_price": 2745.0,
+      "max_price": 3095.0
+    },
+    {
+      "date": "2026-11-22",
+      "price": 2845.0,
+      "min_price": 2675.0,
+      "max_price": 3015.0
+    },
+    {
+      "date": "2026-11-23",
+      "price": 2925.0,
+      "min_price": 2750.0,
+      "max_price": 3100.0
+    },
+    {
+      "date": "2026-11-24",
+      "price": 2875.0,
+      "min_price": 2705.0,
+      "max_price": 3045.0
+    },
+    {
+      "date": "2026-11-25",
+      "price": 2970.0,
+      "min_price": 2790.0,
+      "max_price": 3150.0
+    },
+    {
+      "date": "2026-11-26",
+      "price": 2925.0,
+      "min_price": 2750.0,
+      "max_price": 3100.0
+    }
+  ],
+  "forecast": [
+    {
+      "date": "2026-11-27",
+      "yhat": 2826.63,
+      "yhat_lower": 2700.91,
+      "yhat_upper": 2950.03
+    },
+    {
+      "date": "2026-11-28",
+      "yhat": 2785.23,
+      "yhat_lower": 2650.77,
+      "yhat_upper": 2912.37
+    },
+    {
+      "date": "2026-11-29",
+      "yhat": 2787.13,
+      "yhat_lower": 2667.8,
+      "yhat_upper": 2916.09
+    },
+    {
+      "date": "2026-11-30",
+      "yhat": 2861.75,
+      "yhat_lower": 2730.97,
+      "yhat_upper": 2992.32
+    },
+    {
+      "date": "2026-12-01",
+      "yhat": 2927.8,
+      "yhat_lower": 2797.04,
+      "yhat_upper": 3057.63
+    },
+    {
+      "date": "2026-12-02",
+      "yhat": 2936.97,
+      "yhat_lower": 2817.47,
+      "yhat_upper": 3062.89
+    },
+    {
+      "date": "2026-12-03",
+      "yhat": 2900.34,
+      "yhat_lower": 2772.18,
+      "yhat_upper": 3017.29
+    },
+    {
+      "date": "2026-12-04",
+      "yhat": 2821.26,
+      "yhat_lower": 2700.94,
+      "yhat_upper": 2948.1
+    },
+    {
+      "date": "2026-12-05",
+      "yhat": 2782.45,
+      "yhat_lower": 2652.22,
+      "yhat_upper": 2918.82
+    },
+    {
+      "date": "2026-12-06",
+      "yhat": 2787.12,
+      "yhat_lower": 2657.62,
+      "yhat_upper": 2914.24
+    },
+    {
+      "date": "2026-12-07",
+      "yhat": 2864.59,
+      "yhat_lower": 2737.45,
+      "yhat_upper": 2988.7
+    },
+    {
+      "date": "2026-12-08",
+      "yhat": 2933.46,
+      "yhat_lower": 2807.7,
+      "yhat_upper": 3060.37
+    },
+    {
+      "date": "2026-12-09",
+      "yhat": 2945.3,
+      "yhat_lower": 2813.86,
+      "yhat_upper": 3079.05
+    },
+    {
+      "date": "2026-12-10",
+      "yhat": 2911.09,
+      "yhat_lower": 2790.09,
+      "yhat_upper": 3040.35
+    },
+    {
+      "date": "2026-12-11",
+      "yhat": 2834.08,
+      "yhat_lower": 2708.4,
+      "yhat_upper": 2963.17
+    },
+    {
+      "date": "2026-12-12",
+      "yhat": 2796.92,
+      "yhat_lower": 2667.56,
+      "yhat_upper": 2925.78
+    },
+    {
+      "date": "2026-12-13",
+      "yhat": 2802.77,
+      "yhat_lower": 2683.97,
+      "yhat_upper": 2933.84
+    },
+    {
+      "date": "2026-12-14",
+      "yhat": 2880.88,
+      "yhat_lower": 2749.85,
+      "yhat_upper": 3008.46
+    },
+    {
+      "date": "2026-12-15",
+      "yhat": 2949.83,
+      "yhat_lower": 2811.79,
+      "yhat_upper": 3076.97
+    },
+    {
+      "date": "2026-12-16",
+      "yhat": 2961.16,
+      "yhat_lower": 2835.44,
+      "yhat_upper": 3088.94
+    },
+    {
+      "date": "2026-12-17",
+      "yhat": 2925.88,
+      "yhat_lower": 2795.24,
+      "yhat_upper": 3045.15
+    },
+    {
+      "date": "2026-12-18",
+      "yhat": 2847.25,
+      "yhat_lower": 2718.72,
+      "yhat_upper": 2970.8
+    },
+    {
+      "date": "2026-12-19",
+      "yhat": 2807.98,
+      "yhat_lower": 2687.06,
+      "yhat_upper": 2933.7
+    },
+    {
+      "date": "2026-12-20",
+      "yhat": 2811.28,
+      "yhat_lower": 2680.23,
+      "yhat_upper": 2932.95
+    },
+    {
+      "date": "2026-12-21",
+      "yhat": 2886.49,
+      "yhat_lower": 2766.53,
+      "yhat_upper": 3013.22
+    },
+    {
+      "date": "2026-12-22",
+      "yhat": 2952.26,
+      "yhat_lower": 2820.73,
+      "yhat_upper": 3072.92
+    },
+    {
+      "date": "2026-12-23",
+      "yhat": 2960.23,
+      "yhat_lower": 2832.58,
+      "yhat_upper": 3086.54
+    },
+    {
+      "date": "2026-12-24",
+      "yhat": 2921.52,
+      "yhat_lower": 2791.28,
+      "yhat_upper": 3049.64
+    }
+  ],
+  "backtest": {
+    "folds_evaluated": 3,
+    "horizon_days": 14,
+    "points_evaluated": 39,
+    "models": {
+      "naive": {
+        "mae": 88.85,
+        "mape": 3.21
+      },
+      "ma7": {
+        "mae": 118.97,
+        "mape": 4.19
+      },
+      "prophet": {
+        "mae": 108.65,
+        "mape": 3.9
+      }
+    },
+    "best_baseline_mae": 88.85,
+    "best_baseline_mape": 3.21,
+    "prophet_beats_baselines": false
+  },
+  "advice": {
+    "action": "SELL_NOW",
+    "confidence": "Low",
+    "reason_code": "PRICE_EXPECTED_TO_DROP",
+    "horizon_days": 10,
+    "expected_change_pct": -4.71,
+    "peak_price": 2936.97,
+    "peak_date": "2026-12-02",
+    "confidence_downgraded_by_backtest": true,
+    "better_nearby_mandi": null
+  },
+  "nearby_mandis": [
+    {
+      "mandi_id": "mysuru",
+      "name": {
+        "en": "Mysuru",
+        "kn": "ಮೈಸೂರು",
+        "hi": "मैसूर"
+      },
+      "district": "Mysuru",
+      "distance_km": 126.9,
+      "current_price": 3220.0,
+      "price_date": "2026-11-26",
+      "price_diff": 295.0,
+      "estimated_transport_cost": 317.25,
+      "net_gain": -22.25,
+      "net_gain_pct": -0.76,
+      "is_better": false
+    },
+    {
+      "mandi_id": "bengaluru",
+      "name": {
+        "en": "Bengaluru",
+        "kn": "ಬೆಂಗಳೂರು",
+        "hi": "बेंगलुरु"
+      },
+      "district": "Bengaluru Urban",
+      "distance_km": 65.8,
+      "current_price": 2980.0,
+      "price_date": "2026-11-26",
+      "price_diff": 55.0,
+      "estimated_transport_cost": 164.5,
+      "net_gain": -109.5,
+      "net_gain_pct": -3.74,
+      "is_better": false
+    },
+    {
+      "mandi_id": "mandya",
+      "name": {
+        "en": "Mandya",
+        "kn": "ಮಂಡ್ಯ",
+        "hi": "मंड्या"
+      },
+      "district": "Mandya",
+      "distance_km": 93.9,
+      "current_price": 2965.0,
+      "price_date": "2026-11-26",
+      "price_diff": 40.0,
+      "estimated_transport_cost": 234.75,
+      "net_gain": -194.75,
+      "net_gain_pct": -6.66,
+      "is_better": false
+    },
+    {
+      "mandi_id": "hassan",
+      "name": {
+        "en": "Hassan",
+        "kn": "ಹಾಸನ",
+        "hi": "हासन"
+      },
+      "district": "Hassan",
+      "distance_km": 116.2,
+      "current_price": 2825.0,
+      "price_date": "2026-11-26",
+      "price_diff": -100.0,
+      "estimated_transport_cost": 290.5,
+      "net_gain": -390.5,
+      "net_gain_pct": -13.35,
+      "is_better": false
+    }
+  ]
+}

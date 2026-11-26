@@ -1,0 +1,78 @@
+{
+  "transport_cost_per_km_per_quintal": 2.5,
+  "meaningful_net_gain_pct": 3.0,
+  "meaningful_net_gain_inr": 75,
+  "states": [
+    {
+      "id": "karnataka",
+      "name": {
+        "en": "Karnataka",
+        "kn": "ಕರ್ನಾಟಕ",
+        "hi": "कर्नाटक"
+      },
+      "agmarknet_state": "Karnataka",
+      "mandis": [
+        {
+          "id": "tumkur",
+          "name": {
+            "en": "Tumkur",
+            "kn": "ತುಮಕೂರು",
+            "hi": "तुमकुर"
+          },
+          "district": "Tumakuru",
+          "agmarknet_markets": ["Tumkur", "Tumakuru", "Tiptur"],
+          "lat": 13.3379,
+          "lon": 77.1173
+        },
+        {
+          "id": "bengaluru",
+          "name": {
+            "en": "Bengaluru",
+            "kn": "ಬೆಂಗಳೂರು",
+            "hi": "बेंगलुरु"
+          },
+          "district": "Bengaluru Urban",
+          "agmarknet_markets": ["Bangalore", "Bengaluru", "Binny Mill (F&V), Bangalore"],
+          "lat": 12.9716,
+          "lon": 77.5946
+        },
+        {
+          "id": "mysuru",
+          "name": {
+            "en": "Mysuru",
+            "kn": "ಮೈಸೂರು",
+            "hi": "मैसूर"
+          },
+          "district": "Mysuru",
+          "agmarknet_markets": ["Mysore", "Mysuru", "Mysore (Bandipalya)"],
+          "lat": 12.2958,
+          "lon": 76.6394
+        },
+        {
+          "id": "hassan",
+          "name": {
+            "en": "Hassan",
+            "kn": "ಹಾಸನ",
+            "hi": "हासन"
+          },
+          "district": "Hassan",
+          "agmarknet_markets": ["Hassan", "Arasikere"],
+          "lat": 13.0033,
+          "lon": 76.1004
+        },
+        {
+          "id": "mandya",
+          "name": {
+            "en": "Mandya",
+            "kn": "ಮಂಡ್ಯ",
+            "hi": "मंड्या"
+          },
+          "district": "Mandya",
+          "agmarknet_markets": ["Mandya", "Maddur"],
+          "lat": 12.5218,
+          "lon": 76.8951
+        }
+      ]
+    }
+  ]
+}

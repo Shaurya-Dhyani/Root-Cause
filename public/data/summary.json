@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-11-26T05:43:56.915392+00:00",
+  "latest_price_date": "2026-11-26",
+  "data_source": "seed_demo",
+  "prices": {
+    "ragi_tumkur": {
+      "crop_id": "ragi",
+      "mandi_id": "tumkur",
+      "state_id": "karnataka",
+      "current_price": 3300.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -6.91,
+      "action": "WAIT",
+      "confidence": "Medium"
+    },
+    "ragi_bengaluru": {
+      "crop_id": "ragi",
+      "mandi_id": "bengaluru",
+      "state_id": "karnataka",
+      "current_price": 3800.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 0.93,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "ragi_mysuru": {
+      "crop_id": "ragi",
+      "mandi_id": "mysuru",
+      "state_id": "karnataka",
+      "current_price": 3525.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -0.7,
+      "action": "WAIT",
+      "confidence": "Low"
+    },
+    "ragi_hassan": {
+      "crop_id": "ragi",
+      "mandi_id": "hassan",
+      "state_id": "karnataka",
+      "current_price": 3355.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -5.89,
+      "action": "WAIT",
+      "confidence": "Medium"
+    },
+    "ragi_mandya": {
+      "crop_id": "ragi",
+      "mandi_id": "mandya",
+      "state_id": "karnataka",
+      "current_price": 3585.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -4.02,
+      "action": "WAIT",
+      "confidence": "Medium"
+    },
+    "wheat_tumkur": {
+      "crop_id": "wheat",
+      "mandi_id": "tumkur",
+      "state_id": "karnataka",
+      "current_price": 2615.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 1.36,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "wheat_bengaluru": {
+      "crop_id": "wheat",
+      "mandi_id": "bengaluru",
+      "state_id": "karnataka",
+      "current_price": 2795.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -1.93,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "wheat_mysuru": {
+      "crop_id": "wheat",
+      "mandi_id": "mysuru",
+      "state_id": "karnataka",
+      "current_price": 2735.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 2.82,
+      "action": "SELL_NOW",
+      "confidence": "Low"
+    },
+    "wheat_hassan": {
+      "crop_id": "wheat",
+      "mandi_id": "hassan",
+      "state_id": "karnataka",
+      "current_price": 2545.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -0.97,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "wheat_mandya": {
+      "crop_id": "wheat",
+      "mandi_id": "mandya",
+      "state_id": "karnataka",
+      "current_price": 2620.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 0.96,
+      "action": "SELL_NOW",
+      "confidence": "Low"
+    },
+    "onion_tumkur": {
+      "crop_id": "onion",
+      "mandi_id": "tumkur",
+      "state_id": "karnataka",
+      "current_price": 2925.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -0.85,
+      "action": "SELL_NOW",
+      "confidence": "Low"
+    },
+    "onion_bengaluru": {
+      "crop_id": "onion",
+      "mandi_id": "bengaluru",
+      "state_id": "karnataka",
+      "current_price": 2980.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -12.09,
+      "action": "WAIT",
+      "confidence": "Medium"
+    },
+    "onion_mysuru": {
+      "crop_id": "onion",
+      "mandi_id": "mysuru",
+      "state_id": "karnataka",
+      "current_price": 3220.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 0.31,
+      "action": "SELL_NOW",
+      "confidence": "Low"
+    },
+    "onion_hassan": {
+      "crop_id": "onion",
+      "mandi_id": "hassan",
+      "state_id": "karnataka",
+      "current_price": 2825.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 0.0,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "onion_mandya": {
+      "crop_id": "onion",
+      "mandi_id": "mandya",
+      "state_id": "karnataka",
+      "current_price": 2965.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 7.62,
+      "action": "WAIT",
+      "confidence": "Medium"
+    },
+    "tomato_tumkur": {
+      "crop_id": "tomato",
+      "mandi_id": "tumkur",
+      "state_id": "karnataka",
+      "current_price": 1515.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -8.46,
+      "action": "SELL_NOW",
+      "confidence": "High"
+    },
+    "tomato_bengaluru": {
+      "crop_id": "tomato",
+      "mandi_id": "bengaluru",
+      "state_id": "karnataka",
+      "current_price": 1835.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -2.65,
+      "action": "SELL_NOW",
+      "confidence": "High"
+    },
+    "tomato_mysuru": {
+      "crop_id": "tomato",
+      "mandi_id": "mysuru",
+      "state_id": "karnataka",
+      "current_price": 1525.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -8.41,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "tomato_hassan": {
+      "crop_id": "tomato",
+      "mandi_id": "hassan",
+      "state_id": "karnataka",
+      "current_price": 1745.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": 0.58,
+      "action": "SELL_NOW",
+      "confidence": "High"
+    },
+    "tomato_mandya": {
+      "crop_id": "tomato",
+      "mandi_id": "mandya",
+      "state_id": "karnataka",
+      "current_price": 1515.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -7.9,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "coconut_tumkur": {
+      "crop_id": "coconut",
+      "mandi_id": "tumkur",
+      "state_id": "karnataka",
+      "current_price": 3300.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -2.51,
+      "action": "SELL_NOW",
+      "confidence": "Low"
+    },
+    "coconut_bengaluru": {
+      "crop_id": "coconut",
+      "mandi_id": "bengaluru",
+      "state_id": "karnataka",
+      "current_price": 3725.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -3.25,
+      "action": "WAIT",
+      "confidence": "Low"
+    },
+    "coconut_mysuru": {
+      "crop_id": "coconut",
+      "mandi_id": "mysuru",
+      "state_id": "karnataka",
+      "current_price": 3580.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -1.65,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "coconut_hassan": {
+      "crop_id": "coconut",
+      "mandi_id": "hassan",
+      "state_id": "karnataka",
+      "current_price": 3330.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -0.15,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    },
+    "coconut_mandya": {
+      "crop_id": "coconut",
+      "mandi_id": "mandya",
+      "state_id": "karnataka",
+      "current_price": 3500.0,
+      "latest_price_date": "2026-11-26",
+      "change_7d_pct": -6.91,
+      "action": "SELL_NOW",
+      "confidence": "Medium"
+    }
+  }
+}
