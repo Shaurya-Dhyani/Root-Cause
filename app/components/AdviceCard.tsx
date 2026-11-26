@@ -1,21 +1,20 @@
 "use client";
 
+import { m as motion, useReducedMotion } from "framer-motion";
 import {
   AlertTriangle,
-  ArrowDown,
-  ArrowUp,
-  BadgeCheck,
-  CheckCircle2,
+  ArrowDownRight,
+  ArrowUpRight,
   Clock,
-  Minus,
   ShieldAlert,
   ShieldCheck,
   Square,
   TrendingUp,
   Volume2,
 } from "lucide-react";
-import { formatINR, localizedName, t, type LangCode } from "../i18n";
-import type { AdviceOutput, NearbyMandi } from "../types/market";
+import { formatShortDateLocalized, localizedName, t, type LangCode } from "../i18n";
+import type { AdviceOutput } from "../types/market";
+import { CountUpNumber } from "./MotionPrimitives";
 
 interface AdviceCardProps {
   advice: AdviceOutput;
@@ -23,10 +22,73 @@ interface AdviceCardProps {
   mandiName: string;
   currentPrice: number;
   change7dPct: number;
-  nearbyMandis?: NearbyMandi[];
   lang: LangCode;
   isPlaying: boolean;
   onToggleAudio: () => void;
+}
+
+function ConfidenceGauge({
+  level,
+  isWait,
+}: {
+  level: "High" | "Medium" | "Low";
+  isWait: boolean;
+}) {
+  const ratio = level === "High" ? 0.9 : level === "Medium" ? 0.58 : 0.28;
+  const arcLength = 94.25;
+  const strokeColor =
+    level === "High" ? "#1d6b39" : level === "Medium" ? "#e8a317" : "#6c4f37";
+  const trackColor = isWait ? "#ead9b0" : "#cde3d3";
+
+  return (
+    <svg viewBox="0 0 76 44" className="h-9 w-16 shrink-0" aria-hidden="true">
+      <path
+        d="M8 38 A30 30 0 0 1 68 38"
+        fill="none"
+        stroke={trackColor}
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8 38 A30 30 0 0 1 68 38"
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth="7"
+        strokeLinecap="round"
+        strokeDasharray={`${arcLength * ratio} ${arcLength}`}
+      />
+      <circle cx="38" cy="38" r="3.5" fill="#0f3d27" />
+    </svg>
+  );
+}
+
+function SoundWaveBars({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const heights = [0.55, 0.95, 0.7, 0.85];
+  return (
+    <span className="inline-flex h-4 items-center gap-[3px]" aria-hidden="true">
+      {heights.map((h, i) => (
+        <motion.span
+          key={i}
+          className="inline-block h-4 w-[3px] origin-bottom rounded-full bg-turmeric"
+          animate={
+            active && !reduced
+              ? { scaleY: [0.35, h, 0.4, 1, 0.35] }
+              : { scaleY: active ? h : 0.4 }
+          }
+          transition={
+            active && !reduced
+              ? {
+                  duration: 0.75,
+                  repeat: Infinity,
+                  delay: i * 0.12,
+                  ease: "easeInOut",
+                }
+              : { duration: 0.15 }
+          }
+        />
+      ))}
+    </span>
+  );
 }
 
 export default function AdviceCard({
@@ -35,12 +97,13 @@ export default function AdviceCard({
   mandiName,
   currentPrice,
   change7dPct,
-  nearbyMandis = [],
   lang,
   isPlaying,
   onToggleAudio,
 }: AdviceCardProps) {
+  const prefersReduced = useReducedMotion();
   const isWait = advice.action === "WAIT";
+
   const reasonText = t(lang, `reason_${advice.reason_code}`, {
     days: advice.horizon_days,
     pct: Math.abs(advice.expected_change_pct).toFixed(1),
@@ -55,166 +118,197 @@ export default function AdviceCard({
       ? ShieldAlert
       : AlertTriangle;
 
-  const confidenceBadgeStyle =
-    advice.confidence === "High"
-      ? "bg-emerald-900 text-white border-emerald-950"
-      : advice.confidence === "Medium"
-      ? "bg-amber-900 text-white border-amber-950"
-      : "bg-slate-800 text-white border-slate-950";
-
-  const roundedChange7d = Number(change7dPct.toFixed(1));
-  const isUp7d = roundedChange7d > 0;
-  const isDown7d = roundedChange7d < 0;
-
-  const betterMandi =
-    advice.better_nearby_mandi && Math.round(advice.better_nearby_mandi.net_gain) > 0
-      ? advice.better_nearby_mandi
-      : null;
-  const hasAnyPositiveNearby = nearbyMandis.some((m) => Math.round(m.net_gain) > 0);
+  const is7dUp = change7dPct >= 0;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       <section
-        className={`rounded-2xl border-[3px] p-5 shadow-md ${
+        className={`relative overflow-hidden rounded-[30px] border-2 p-5 shadow-soil-lg ${
           isWait
-            ? "border-amber-700 bg-amber-50 text-slate-950"
-            : "border-emerald-800 bg-emerald-50 text-slate-950"
+            ? "border-turmeric/75 bg-gradient-to-br from-turmeric-soft via-cream-card to-[#faebc6]"
+            : "border-leaf/65 bg-gradient-to-br from-leaf-soft via-cream-card to-[#dcefe1]"
         }`}
       >
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold leading-snug tracking-wide text-slate-700">
+        <svg
+          viewBox="0 0 180 120"
+          fill="none"
+          className="pointer-events-none absolute -top-4 -right-6 h-28 w-40 opacity-20"
+          aria-hidden="true"
+        >
+          <path
+            d="M20 10C65 40 120 35 170 90"
+            stroke={isWait ? "#7d4b00" : "#0f3d27"}
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M45 5C90 35 135 28 175 72"
+            stroke={isWait ? "#e8a317" : "#3f9b5b"}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        <div className="relative flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-bold tracking-wide text-soil-muted">
               {cropName} • {mandiName}
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="text-3xl font-extrabold leading-tight text-slate-950">
-                {formatINR(currentPrice)}
+              <span className="font-display text-4xl font-extrabold leading-none tracking-tight text-forest">
+                <CountUpNumber
+                  value={Math.round(currentPrice)}
+                  prefix="₹"
+                  startRatio={0.85}
+                />
               </span>
-              <span className="text-sm font-semibold leading-snug text-slate-700">
-                / {t(lang, "per_quintal")}
+              <span className="text-sm font-semibold text-soil-muted">
+                {t(lang, "per_quintal")}
               </span>
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold leading-snug text-slate-700">
-              <span>{t(lang, "last_7d_change")}:</span>
-              <span
-                className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-extrabold ${
-                  isUp7d
-                    ? "bg-emerald-100 text-emerald-800"
-                    : isDown7d
-                    ? "bg-rose-100 text-rose-800"
-                    : "bg-slate-200 text-slate-700"
-                }`}
-              >
-                {isUp7d ? (
-                  <ArrowUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                ) : isDown7d ? (
-                  <ArrowDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                ) : (
-                  <Minus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                )}
-                <span>
-                  {isUp7d ? "+" : ""}
-                  {roundedChange7d.toFixed(1)}%
-                </span>
+
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-cream-card/90 px-2.5 py-1 text-xs font-bold shadow-soil-sm">
+              {is7dUp ? (
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-leaf-dark" aria-hidden="true" />
+              ) : (
+                <ArrowDownRight className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
+              )}
+              <span className="text-soil-muted">{t(lang, "last_7d_change")}:</span>
+              <span className={is7dUp ? "text-leaf-dark" : "text-terracotta"}>
+                {is7dUp ? "+" : ""}
+                {change7dPct.toFixed(1)}%
               </span>
             </div>
           </div>
 
-          <span
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold leading-snug ${confidenceBadgeStyle}`}
-          >
-            <ConfidenceIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              {t(lang, "confidence_label")}: {t(lang, confidenceKey)}
+          <div className="flex shrink-0 flex-col items-center rounded-[20px] border border-soil-border/80 bg-cream-card/95 px-3 py-2 shadow-soil-sm">
+            <ConfidenceGauge level={advice.confidence} isWait={isWait} />
+            <div className="mt-0.5 flex items-center gap-1 text-xs font-extrabold text-forest">
+              <ConfidenceIcon
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  advice.confidence === "High"
+                    ? "text-leaf-dark"
+                    : advice.confidence === "Medium"
+                    ? "text-turmeric-dark"
+                    : "text-soil-muted"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{t(lang, confidenceKey)}</span>
+            </div>
+            <span className="text-[10px] font-semibold text-soil-muted">
+              {t(lang, "confidence_label")}
             </span>
-          </span>
+          </div>
         </div>
 
         <div
-          className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 p-4 ${
+          className={`relative mt-4 flex flex-col gap-3 rounded-[24px] border p-4 shadow-soil-sm sm:flex-row sm:items-center sm:justify-between ${
             isWait
-              ? "border-amber-800 bg-amber-200/80"
-              : "border-emerald-800 bg-emerald-200/80"
+              ? "border-turmeric/60 bg-cream-card/95"
+              : "border-leaf/50 bg-cream-card/95"
           }`}
         >
-          <div className="flex min-w-0 items-center gap-3">
-            <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white ${
-                isWait ? "bg-amber-800" : "bg-emerald-800"
+          <div className="flex items-center gap-3.5">
+            <motion.div
+              animate={
+                prefersReduced
+                  ? undefined
+                  : isWait
+                  ? { scale: [1, 1.07, 1] }
+                  : { y: [0, -3, 0] }
+              }
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-soil-sm ${
+                isWait
+                  ? "bg-turmeric text-forest-deep"
+                  : "bg-forest text-cream"
               }`}
             >
               {isWait ? (
-                <Clock className="h-7 w-7" aria-hidden="true" />
+                <Clock className="h-7 w-7" strokeWidth={2.2} aria-hidden="true" />
               ) : (
-                <BadgeCheck className="h-7 w-7" aria-hidden="true" />
+                <ArrowUpRight className="h-8 w-8" strokeWidth={2.5} aria-hidden="true" />
               )}
-            </div>
+            </motion.div>
+
             <div className="min-w-0">
-              <div className="text-2xl font-black leading-snug tracking-tight text-slate-950">
+              <div
+                className={`font-display text-3xl font-extrabold leading-tight tracking-tight ${
+                  isWait ? "text-turmeric-dark" : "text-forest"
+                }`}
+              >
                 {isWait ? t(lang, "action_wait") : t(lang, "action_sell_now")}
               </div>
               {advice.peak_date && isWait ? (
-                <div className="text-xs font-bold leading-snug text-slate-800">
-                  ~{formatINR(advice.peak_price)} ({advice.peak_date})
+                <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs font-bold text-soil-muted">
+                  <span>{t(lang, "peak_estimate_label")}:</span>
+                  <span className="text-soil">
+                    ~₹{Math.round(advice.peak_price).toLocaleString("en-IN")}
+                  </span>
+                  <span className="whitespace-nowrap">
+                    ({formatShortDateLocalized(advice.peak_date, lang)})
+                  </span>
                 </div>
               ) : null}
             </div>
           </div>
 
-          <button
+          <motion.button
             type="button"
             onClick={onToggleAudio}
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-slate-900 bg-slate-950 px-3.5 py-2.5 text-sm font-bold leading-snug text-white shadow-sm active:scale-[0.98]"
+            whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+            className={`inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-bold shadow-soil-sm transition-colors ${
+              isPlaying
+                ? "bg-forest-deep text-cream ring-2 ring-turmeric"
+                : "bg-forest text-cream hover:bg-forest-deep"
+            }`}
             aria-label={isPlaying ? t(lang, "stop_audio") : t(lang, "listen_advice")}
           >
             {isPlaying ? (
               <>
-                <Square className="h-4 w-4 shrink-0 fill-current" aria-hidden="true" />
+                <SoundWaveBars active={isPlaying} reduced={Boolean(prefersReduced)} />
                 <span>{t(lang, "stop_audio")}</span>
+                <Square className="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true" />
               </>
             ) : (
               <>
-                <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{t(lang, "listen_advice")}</span>
+                <Volume2 className="h-5 w-5 shrink-0 text-turmeric" strokeWidth={2.1} aria-hidden="true" />
+                <span className="whitespace-nowrap">{t(lang, "listen_advice")}</span>
               </>
             )}
-          </button>
+          </motion.button>
         </div>
 
-        <p className="mt-3 text-base font-semibold leading-relaxed text-slate-900">
+        <p className="relative mt-3.5 text-base font-medium leading-relaxed text-soil">
           {reasonText}
         </p>
 
         {advice.confidence_downgraded_by_backtest ? (
-          <p className="mt-2.5 rounded-lg border border-slate-400 bg-white/80 px-3 py-2 text-xs font-semibold leading-relaxed text-slate-800">
+          <p className="relative mt-3 rounded-2xl border border-soil-border bg-cream-card/90 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-soil-muted">
             {t(lang, "confidence_downgraded_note")}
           </p>
         ) : null}
       </section>
 
-      {betterMandi ? (
-        <section className="flex items-start gap-3 rounded-2xl border-2 border-emerald-800 bg-emerald-900 p-4 text-white shadow-sm">
-          <TrendingUp className="mt-0.5 h-6 w-6 shrink-0 text-emerald-200" aria-hidden="true" />
+      {advice.better_nearby_mandi ? (
+        <section className="flex items-start gap-3.5 rounded-[26px] bg-forest p-4.5 text-cream shadow-soil-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-turmeric text-forest-deep">
+            <TrendingUp className="h-5 w-5" strokeWidth={2.3} aria-hidden="true" />
+          </span>
           <div className="min-w-0 text-sm leading-relaxed">
-            <p className="font-extrabold tracking-wide text-emerald-200">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-turmeric">
               {t(lang, "better_mandi_banner_title")}
             </p>
-            <p className="mt-1 font-semibold text-white">
+            <p className="mt-1 text-[15px] font-medium text-cream">
               {t(lang, "better_mandi_tip", {
-                mandi: localizedName(betterMandi.name, lang),
-                km: betterMandi.distance_km,
-                price: Math.round(betterMandi.current_price),
-                gain: Math.round(betterMandi.net_gain),
+                mandi: localizedName(advice.better_nearby_mandi.name, lang),
+                km: advice.better_nearby_mandi.distance_km,
+                price: Math.round(advice.better_nearby_mandi.current_price),
+                gain: Math.round(advice.better_nearby_mandi.net_gain),
               })}
             </p>
           </div>
-        </section>
-      ) : !hasAnyPositiveNearby && nearbyMandis.length > 0 ? (
-        <section className="flex items-center gap-2.5 rounded-2xl border-2 border-slate-300 bg-slate-100 px-4 py-3 text-slate-800 shadow-sm">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-800" aria-hidden="true" />
-          <p className="text-sm font-semibold leading-relaxed">
-            {t(lang, "no_better_mandi_banner")}
-          </p>
         </section>
       ) : null}
     </div>

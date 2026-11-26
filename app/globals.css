@@ -1,22 +1,117 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-forest: #0f3d27;
+  --color-forest-deep: #092819;
+  --color-leaf: #3f9b5b;
+  --color-leaf-dark: #1d6b39;
+  --color-leaf-soft: #e7f3ea;
+  --color-cream: #fbf6ea;
+  --color-cream-card: #fffdf8;
+  --color-oat: #f2ead8;
+  --color-turmeric: #e8a317;
+  --color-turmeric-dark: #7d4b00;
+  --color-turmeric-soft: #fdf2d6;
+  --color-soil: #4a3321;
+  --color-soil-muted: #6c4f37;
+  --color-soil-border: #dfd3be;
+  --color-terracotta: #b42318;
+  --color-terracotta-soft: #fdecea;
+
+  --font-display: var(--font-fraunces), var(--font-kn), var(--font-hi), Georgia, serif;
+  --font-sans: var(--font-inter), var(--font-kn), var(--font-hi), system-ui, -apple-system, sans-serif;
+}
+
 :root {
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #e9efe4;
-  color: #0f172a;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Noto Sans Kannada", "Noto Sans Devanagari", sans-serif;
+  background-color: #fbf6ea;
+  color: #4a3321;
+  font-family: var(--font-inter), var(--font-kn), var(--font-hi), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
 }
 
-/* Ensure all interactive targets meet mobile sunlight-friendly minimum 48px height */
+[data-lang="kn"] body,
+[data-lang="kn"] {
+  line-height: 1.55;
+}
+
+[data-lang="hi"] body,
+[data-lang="hi"] {
+  line-height: 1.52;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), var(--font-kn), var(--font-hi), Georgia, serif;
+}
+
+.shadow-soil-sm {
+  box-shadow:
+    0 1px 2px rgba(74, 51, 33, 0.05),
+    0 6px 16px -4px rgba(15, 61, 39, 0.08);
+}
+
+.shadow-soil-md {
+  box-shadow:
+    0 2px 4px rgba(74, 51, 33, 0.05),
+    0 14px 30px -8px rgba(15, 61, 39, 0.11);
+}
+
+.shadow-soil-lg {
+  box-shadow:
+    0 4px 10px rgba(74, 51, 33, 0.06),
+    0 22px 44px -12px rgba(15, 61, 39, 0.16);
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+@keyframes rc-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 253, 248, 0.65), transparent);
+  animation: rc-shimmer 1.4s infinite ease-in-out;
+}
+
 button,
 select,
 a[role="button"] {
   min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-shimmer::after {
+    animation: none;
+  }
 }

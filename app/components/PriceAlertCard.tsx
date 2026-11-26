@@ -1,5 +1,6 @@
 "use client";
 
+import { m as motion, useReducedMotion } from "framer-motion";
 import { Bell, BellRing, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { t, type LangCode } from "../i18n";
@@ -28,10 +29,12 @@ export default function PriceAlertCard({
   existingAlert,
   onSaveAlert,
 }: PriceAlertCardProps) {
+  const prefersReduced = useReducedMotion();
   const defaultTarget = Math.round((currentPrice * 1.05) / 50) * 50;
   const [targetPrice, setTargetPrice] = useState<number>(
     existingAlert?.target_price ?? defaultTarget
   );
+  const [ringKey, setRingKey] = useState(0);
 
   useEffect(() => {
     setTargetPrice(existingAlert?.target_price ?? defaultTarget);
@@ -43,6 +46,7 @@ export default function PriceAlertCard({
     if (isEnabled) {
       onSaveAlert(null);
     } else {
+      setRingKey((k) => k + 1);
       onSaveAlert({
         id: `${cropId}_${mandiId}`,
         crop_id: cropId,
@@ -72,37 +76,55 @@ export default function PriceAlertCard({
   };
 
   return (
-    <section className="rounded-2xl border-2 border-slate-300 bg-white p-4 shadow-sm">
-      <div className="flex items-start gap-2.5">
-        {isEnabled ? (
-          <BellRing className="mt-0.5 h-5 w-5 shrink-0 text-emerald-800" aria-hidden="true" />
-        ) : (
-          <Bell className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" aria-hidden="true" />
-        )}
+    <section className="rounded-[28px] border border-soil-border bg-cream-card p-5 shadow-soil-md">
+      <div className="flex items-start gap-3">
+        <motion.span
+          key={ringKey}
+          animate={
+            !prefersReduced && ringKey > 0
+              ? { rotate: [0, -18, 16, -12, 8, 0] }
+              : undefined
+          }
+          transition={{ duration: 0.55, ease: "easeInOut" }}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
+            isEnabled
+              ? "bg-leaf-soft text-leaf-dark"
+              : "bg-turmeric-soft text-turmeric-dark"
+          }`}
+        >
+          {isEnabled ? (
+            <BellRing className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Bell className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+          )}
+        </motion.span>
         <div className="min-w-0">
-          <h2 className="text-lg font-bold leading-snug text-slate-950">{t(lang, "alert_title")}</h2>
-          <p className="mt-0.5 text-sm font-medium leading-relaxed text-slate-700">
+          <h2 className="font-display text-xl font-bold leading-snug text-forest">
+            {t(lang, "alert_title")}
+          </h2>
+          <p className="mt-0.5 text-sm leading-relaxed text-soil-muted">
             {t(lang, "alert_desc", { crop: cropName, mandi: mandiName })}
           </p>
         </div>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-4">
         <label
           htmlFor="alert-target-input"
-          className="block text-xs font-bold uppercase tracking-wide text-slate-700"
+          className="block text-xs font-bold uppercase tracking-wider text-soil-muted"
         >
           {t(lang, "alert_target_label")}
         </label>
-        <div className="mt-1.5 flex items-center gap-2">
-          <button
+        <div className="mt-2 flex items-center gap-2.5">
+          <motion.button
             type="button"
             onClick={() => adjustTarget(-50)}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-slate-400 bg-slate-100 text-slate-950 active:bg-slate-200"
-            aria-label="Decrease target price by 50"
+            whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-soil-border bg-oat text-forest transition-colors hover:bg-turmeric-soft"
+            aria-label={t(lang, "alert_decrease_btn")}
           >
             <Minus className="h-5 w-5" />
-          </button>
+          </motion.button>
           <input
             id="alert-target-input"
             type="number"
@@ -110,40 +132,52 @@ export default function PriceAlertCard({
             step={50}
             value={targetPrice}
             onChange={(e) => setTargetPrice(Number(e.target.value) || 0)}
-            className="h-12 w-full rounded-xl border-2 border-slate-400 bg-white px-3 text-center text-lg font-extrabold text-slate-950"
+            className="font-display h-12 w-full rounded-2xl border border-soil-border bg-cream px-3 text-center text-xl font-extrabold text-forest focus:border-leaf focus:outline-none"
           />
-          <button
+          <motion.button
             type="button"
             onClick={() => adjustTarget(50)}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-slate-400 bg-slate-100 text-slate-950 active:bg-slate-200"
-            aria-label="Increase target price by 50"
+            whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-soil-border bg-oat text-forest transition-colors hover:bg-turmeric-soft"
+            aria-label={t(lang, "alert_increase_btn")}
           >
             <Plus className="h-5 w-5" />
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      <button
+      <motion.button
         type="button"
         onClick={handleToggle}
-        className={`mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition-colors ${
+        whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+        className={`mt-4 flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-[22px] px-4 py-3 text-sm font-bold shadow-soil-sm transition-colors ${
           isEnabled
-            ? "border-emerald-900 bg-emerald-800 text-white"
-            : "border-slate-900 bg-slate-100 text-slate-950"
+            ? "bg-forest text-cream hover:bg-forest-deep"
+            : "border border-soil-border bg-oat text-forest hover:bg-turmeric-soft"
         }`}
       >
-        {isEnabled ? (
-          <>
-            <BellRing className="h-5 w-5" aria-hidden="true" />
-            <span>{t(lang, "alert_active", { target: targetPrice })}</span>
-          </>
-        ) : (
-          <>
+        <motion.span
+          key={`btn-bell-${ringKey}`}
+          animate={
+            !prefersReduced && ringKey > 0
+              ? { rotate: [0, -20, 18, -14, 10, 0] }
+              : undefined
+          }
+          transition={{ duration: 0.55 }}
+          className="inline-flex shrink-0"
+        >
+          {isEnabled ? (
+            <BellRing className="h-5 w-5 text-turmeric" aria-hidden="true" />
+          ) : (
             <Bell className="h-5 w-5" aria-hidden="true" />
-            <span>{t(lang, "alert_enable")}</span>
-          </>
-        )}
-      </button>
+          )}
+        </motion.span>
+        <span>
+          {isEnabled
+            ? `${t(lang, "alert_active", { target: targetPrice })} • ${t(lang, "alert_disable")}`
+            : t(lang, "alert_enable")}
+        </span>
+      </motion.button>
     </section>
   );
 }

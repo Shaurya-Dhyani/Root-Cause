@@ -68,3 +68,72 @@ export function localizedName(
   if (!names) return fallback;
   return names[lang] || names.en || Object.values(names)[0] || fallback;
 }
+
+const DISTRICT_MAP: Record<string, Record<LangCode, string>> = {
+  Tumakuru: { en: "Tumakuru", kn: "ತುಮಕೂರು", hi: "तुमकुर" },
+  "Bengaluru Urban": { en: "Bengaluru Urban", kn: "ಬೆಂಗಳೂರು ನಗರ", hi: "बेंगलुरु शहरी" },
+  Mysuru: { en: "Mysuru", kn: "ಮೈಸೂರು", hi: "मैसूर" },
+  Hassan: { en: "Hassan", kn: "ಹಾಸನ", hi: "हासन" },
+  Mandya: { en: "Mandya", kn: "ಮಂಡ್ಯ", hi: "मंड्या" },
+};
+
+export function localizedDistrict(district: string, lang: LangCode): string {
+  return DISTRICT_MAP[district]?.[lang] ?? district;
+}
+
+export function localeForLang(lang: LangCode): string {
+  return lang === "kn" ? "kn-IN" : lang === "hi" ? "hi-IN" : "en-IN";
+}
+
+export function formatSignedRupees(amount: number): string {
+  const rounded = Math.round(amount);
+  const absFormatted = Math.abs(rounded).toLocaleString("en-IN");
+  if (rounded > 0) return `+₹${absFormatted}`;
+  if (rounded < 0) return `-₹${absFormatted}`;
+  return `₹0`;
+}
+
+export function formatShortDateLocalized(iso: string, lang: LangCode): string {
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  const year = Number(parts[0]);
+  const month = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) {
+    return iso;
+  }
+  try {
+    const dt = new Date(Date.UTC(year, month, day));
+    return new Intl.DateTimeFormat(localeForLang(lang), {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    }).format(dt);
+  } catch {
+    return iso;
+  }
+}
+
+export function formatFullDateLocalized(iso: string, lang: LangCode): string {
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  const year = Number(parts[0]);
+  const month = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) {
+    return iso;
+  }
+  try {
+    const dt = new Date(Date.UTC(year, month, day));
+    return new Intl.DateTimeFormat(localeForLang(lang), {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+      .format(dt)
+      .replace(/,(\S)/g, ", $1");
+  } catch {
+    return iso;
+  }
+}
