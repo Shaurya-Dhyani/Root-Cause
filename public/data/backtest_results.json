@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26T05:43:56.915392+00:00",
-  "data_source": "seed_demo",
+  "generated_at": "2026-11-26T07:51:04.423786+00:00",
+  "data_source": "seed_fallback",
   "series_count": 25,
   "prophet_beats_baselines_count": 15,
   "series": {

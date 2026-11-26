@@ -115,6 +115,33 @@ def test_clean_records_handles_rolling_spike_outlier() -> None:
     assert 9000.0 not in cleaned["modal_price"].tolist()
 
 
+def test_clean_records_handles_live_apmc_and_ragi_aliases() -> None:
+    raw = [
+        {
+            "state": "Karnataka",
+            "market": "Tumkur APMC",
+            "commodity": "Ragi(Finger Millet)",
+            "arrival_date": "26/11/2026",
+            "min_price": 3300,
+            "max_price": 3600,
+            "modal_price": 3450,
+        },
+        {
+            "state": "Karnataka",
+            "market": "Binny Mill (FF&V) Bengaluru APMC",
+            "commodity": "Onion",
+            "arrival_date": "26/11/2026",
+            "min_price": 2400,
+            "max_price": 3100,
+            "modal_price": 2800,
+        },
+    ]
+    cleaned = clean_records(raw)
+    assert len(cleaned) == 2
+    assert set(cleaned["mandi_id"]) == {"tumkur", "bengaluru"}
+    assert set(cleaned["crop_id"]) == {"ragi", "onion"}
+
+
 def test_load_market_prices_demo_mode_uses_seed() -> None:
     df, source = load_market_prices(demo_mode=True)
     assert source == "seed_demo"

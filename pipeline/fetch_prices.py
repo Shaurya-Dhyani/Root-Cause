@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import socket
 import time
 from datetime import datetime
 from pathlib import Path
@@ -11,6 +12,7 @@ from typing import Any
 
 import pandas as pd
 import requests
+import urllib3.util.connection as urllib3_conn
 
 from config_loader import SEED_PATH, load_crops, load_states
 
@@ -87,6 +89,10 @@ def clean_records(raw_records: list[dict[str, Any]]) -> pd.DataFrame:
 
         crop = crop_map.get(raw_commodity)
         market_entry = market_map.get((raw_state, raw_market))
+        if market_entry is None and raw_market.endswith(" apmc"):
+            market_entry = market_map.get(
+                (raw_state, raw_market.removesuffix(" apmc").strip())
+            )
         if crop is None or market_entry is None:
             continue
 
@@ -173,29 +179,39 @@ def load_seed_records(seed_path: Path = SEED_PATH) -> list[dict[str, Any]]:
 def fetch_from_agmarknet(
     api_key: str,
     state_name: str,
-    commodity_name: str,
-    limit: int = 500,
-    max_pages: int = 8,
-    timeout_s: int = 15,
+    commodity_name: str | None = None,
+    limit: int = 100,
+    max_pages: int = 20,
+    timeout_s: int = 20,
 ) -> list[dict[str, Any]]:
-    """Pull paginated records for a state + commodity from data.gov.in with retry/backoff."""
+    """Pull paginated records for a state (and optional commodity) from data.gov.in with retry/backoff."""
+    # Prefer IPv4 and a browser-compatible User-Agent so api.data.gov.in does not stall
+    urllib3_conn.allowed_gai_family = lambda: socket.AF_INET
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+
     all_records: list[dict[str, Any]] = []
     offset = 0
 
     for _ in range(max_pages):
-        params = {
+        params: dict[str, Any] = {
             "api-key": api_key,
             "format": "json",
             "limit": limit,
             "offset": offset,
             "filters[state]": state_name,
-            "filters[commodity]": commodity_name,
         }
+        if commodity_name:
+            params["filters[commodity]"] = commodity_name
 
         response_json: dict[str, Any] | None = None
         for attempt in range(3):
             try:
-                resp = requests.get(AGMARKNET_ENDPOINT, params=params, timeout=timeout_s)
+                resp = requests.get(
+                    AGMARKNET_ENDPOINT,
+                    params=params,
+                    headers=headers,
+                    timeout=timeout_s,
+                )
                 if resp.status_code == 429 or resp.status_code >= 500:
                     time.sleep(1.5 * (2**attempt))
                     continue
@@ -236,17 +252,13 @@ def load_market_prices(
     live_records: list[dict[str, Any]] = []
     try:
         states = load_states()
-        crops = load_crops()
         for state in states:
-            for crop in crops:
-                for commodity in crop.get("agmarknet_names", [])[:1]:
-                    live_records.extend(
-                        fetch_from_agmarknet(
-                            api_key=api_key,
-                            state_name=state["agmarknet_state"],
-                            commodity_name=commodity,
-                        )
-                    )
+            live_records.extend(
+                fetch_from_agmarknet(
+                    api_key=api_key,
+                    state_name=state["agmarknet_state"],
+                )
+            )
     except Exception as exc:  # noqa: BLE001
         print(f"[fetch_prices] API fetch failed ({exc}); falling back to seed dataset.")
         return seed_df, "seed_fallback"

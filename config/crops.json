@@ -7,7 +7,7 @@
         "kn": "ರಾಗಿ",
         "hi": "रागी"
       },
-      "agmarknet_names": ["Ragi (Finger Millet)", "Ragi"],
+      "agmarknet_names": ["Ragi (Finger Millet)", "Ragi(Finger Millet)", "Ragi"],
       "unit": "INR/quintal",
       "perishability": "storable",
       "max_hold_days": 30,
@@ -75,7 +75,7 @@
         "kn": "ತೆಂಗಿನಕಾಯಿ",
         "hi": "नारियल"
       },
-      "agmarknet_names": ["Coconut", "Tender Coconut", "Copra"],
+      "agmarknet_names": ["Coconut"],
       "unit": "INR/quintal",
       "perishability": "storable",
       "max_hold_days": 21,

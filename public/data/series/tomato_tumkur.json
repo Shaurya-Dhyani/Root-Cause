@@ -37,15 +37,18 @@
     "district": "Tumakuru",
     "agmarknet_markets": [
       "Tumkur",
+      "Tumkur APMC",
       "Tumakuru",
-      "Tiptur"
+      "Tumakuru APMC",
+      "Tiptur",
+      "Tiptur APMC"
     ],
     "lat": 13.3379,
     "lon": 77.1173
   },
-  "last_updated": "2026-11-26T05:43:56.915392+00:00",
+  "last_updated": "2026-11-26T07:51:04.423786+00:00",
   "latest_price_date": "2026-11-26",
-  "data_source": "seed_demo",
+  "data_source": "seed_fallback",
   "current_price": 1515.0,
   "change_7d_pct": -8.46,
   "history": [
@@ -594,170 +597,170 @@
     {
       "date": "2026-11-27",
       "yhat": 1526.73,
-      "yhat_lower": 1382.43,
-      "yhat_upper": 1658.99
+      "yhat_lower": 1393.9,
+      "yhat_upper": 1659.01
     },
     {
       "date": "2026-11-28",
       "yhat": 1479.32,
-      "yhat_lower": 1345.06,
-      "yhat_upper": 1606.09
+      "yhat_lower": 1345.52,
+      "yhat_upper": 1624.25
     },
     {
       "date": "2026-11-29",
       "yhat": 1519.85,
-      "yhat_lower": 1393.79,
-      "yhat_upper": 1653.88
+      "yhat_lower": 1385.75,
+      "yhat_upper": 1648.88
     },
     {
       "date": "2026-11-30",
       "yhat": 1526.96,
-      "yhat_lower": 1393.72,
-      "yhat_upper": 1656.86
+      "yhat_lower": 1404.68,
+      "yhat_upper": 1661.55
     },
     {
       "date": "2026-12-01",
       "yhat": 1570.35,
-      "yhat_lower": 1443.53,
-      "yhat_upper": 1720.94
+      "yhat_lower": 1433.29,
+      "yhat_upper": 1703.63
     },
     {
       "date": "2026-12-02",
       "yhat": 1576.26,
-      "yhat_lower": 1437.66,
-      "yhat_upper": 1707.49
+      "yhat_lower": 1434.55,
+      "yhat_upper": 1713.18
     },
     {
       "date": "2026-12-03",
       "yhat": 1500.8,
-      "yhat_lower": 1367.13,
-      "yhat_upper": 1638.98
+      "yhat_lower": 1371.11,
+      "yhat_upper": 1645.3
     },
     {
       "date": "2026-12-04",
       "yhat": 1407.99,
-      "yhat_lower": 1266.29,
-      "yhat_upper": 1540.14
+      "yhat_lower": 1278.22,
+      "yhat_upper": 1536.26
     },
     {
       "date": "2026-12-05",
       "yhat": 1357.48,
-      "yhat_lower": 1219.85,
-      "yhat_upper": 1489.24
+      "yhat_lower": 1218.84,
+      "yhat_upper": 1491.89
     },
     {
       "date": "2026-12-06",
       "yhat": 1395.96,
-      "yhat_lower": 1249.54,
-      "yhat_upper": 1533.59
+      "yhat_lower": 1268.46,
+      "yhat_upper": 1533.5
     },
     {
       "date": "2026-12-07",
       "yhat": 1402.45,
-      "yhat_lower": 1277.32,
-      "yhat_upper": 1540.21
+      "yhat_lower": 1258.67,
+      "yhat_upper": 1524.33
     },
     {
       "date": "2026-12-08",
       "yhat": 1446.42,
-      "yhat_lower": 1311.78,
-      "yhat_upper": 1582.41
+      "yhat_lower": 1317.63,
+      "yhat_upper": 1579.15
     },
     {
       "date": "2026-12-09",
       "yhat": 1454.32,
-      "yhat_lower": 1314.41,
-      "yhat_upper": 1590.96
+      "yhat_lower": 1304.41,
+      "yhat_upper": 1582.62
     },
     {
       "date": "2026-12-10",
       "yhat": 1382.28,
-      "yhat_lower": 1244.3,
-      "yhat_upper": 1516.43
+      "yhat_lower": 1250.52,
+      "yhat_upper": 1524.19
     },
     {
       "date": "2026-12-11",
       "yhat": 1294.09,
-      "yhat_lower": 1169.4,
-      "yhat_upper": 1427.19
+      "yhat_lower": 1162.36,
+      "yhat_upper": 1423.65
     },
     {
       "date": "2026-12-12",
       "yhat": 1249.1,
-      "yhat_lower": 1123.8,
-      "yhat_upper": 1382.72
+      "yhat_lower": 1110.53,
+      "yhat_upper": 1388.15
     },
     {
       "date": "2026-12-13",
       "yhat": 1293.76,
-      "yhat_lower": 1149.03,
-      "yhat_upper": 1424.04
+      "yhat_lower": 1154.72,
+      "yhat_upper": 1417.71
     },
     {
       "date": "2026-12-14",
       "yhat": 1307.27,
-      "yhat_lower": 1170.62,
-      "yhat_upper": 1444.75
+      "yhat_lower": 1182.11,
+      "yhat_upper": 1438.7
     },
     {
       "date": "2026-12-15",
       "yhat": 1358.75,
-      "yhat_lower": 1221.82,
-      "yhat_upper": 1492.31
+      "yhat_lower": 1218.24,
+      "yhat_upper": 1497.03
     },
     {
       "date": "2026-12-16",
       "yhat": 1374.67,
-      "yhat_lower": 1238.7,
-      "yhat_upper": 1504.17
+      "yhat_lower": 1241.9,
+      "yhat_upper": 1509.01
     },
     {
       "date": "2026-12-17",
       "yhat": 1311.14,
-      "yhat_lower": 1170.94,
-      "yhat_upper": 1444.24
+      "yhat_lower": 1169.48,
+      "yhat_upper": 1439.67
     },
     {
       "date": "2026-12-18",
       "yhat": 1231.56,
-      "yhat_lower": 1098.84,
-      "yhat_upper": 1368.75
+      "yhat_lower": 1089.93,
+      "yhat_upper": 1369.34
     },
     {
       "date": "2026-12-19",
       "yhat": 1194.97,
-      "yhat_lower": 1060.32,
-      "yhat_upper": 1326.68
+      "yhat_lower": 1057.44,
+      "yhat_upper": 1330.98
     },
     {
       "date": "2026-12-20",
       "yhat": 1247.52,
-      "yhat_lower": 1110.47,
-      "yhat_upper": 1383.29
+      "yhat_lower": 1113.85,
+      "yhat_upper": 1386.19
     },
     {
       "date": "2026-12-21",
       "yhat": 1268.58,
-      "yhat_lower": 1131.52,
-      "yhat_upper": 1408.29
+      "yhat_lower": 1141.68,
+      "yhat_upper": 1402.96
     },
     {
       "date": "2026-12-22",
       "yhat": 1326.96,
-      "yhat_lower": 1185.23,
-      "yhat_upper": 1455.67
+      "yhat_lower": 1194.27,
+      "yhat_upper": 1473.15
     },
     {
       "date": "2026-12-23",
       "yhat": 1349.2,
-      "yhat_lower": 1213.65,
-      "yhat_upper": 1480.93
+      "yhat_lower": 1218.37,
+      "yhat_upper": 1484.66
     },
     {
       "date": "2026-12-24",
       "yhat": 1291.41,
-      "yhat_lower": 1162.9,
-      "yhat_upper": 1439.24
+      "yhat_lower": 1147.02,
+      "yhat_upper": 1429.71
     }
   ],
   "backtest": {

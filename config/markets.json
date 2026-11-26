@@ -20,7 +20,7 @@
             "hi": "तुमकुर"
           },
           "district": "Tumakuru",
-          "agmarknet_markets": ["Tumkur", "Tumakuru", "Tiptur"],
+          "agmarknet_markets": ["Tumkur", "Tumkur APMC", "Tumakuru", "Tumakuru APMC", "Tiptur", "Tiptur APMC"],
           "lat": 13.3379,
           "lon": 77.1173
         },
@@ -32,7 +32,14 @@
             "hi": "बेंगलुरु"
           },
           "district": "Bengaluru Urban",
-          "agmarknet_markets": ["Bangalore", "Bengaluru", "Binny Mill (F&V), Bangalore"],
+          "agmarknet_markets": [
+            "Bangalore",
+            "Bangalore APMC",
+            "Bengaluru",
+            "Bengaluru APMC",
+            "Binny Mill (F&V), Bangalore",
+            "Binny Mill (FF&V) Bengaluru APMC"
+          ],
           "lat": 12.9716,
           "lon": 77.5946
         },
@@ -44,7 +51,7 @@
             "hi": "मैसूर"
           },
           "district": "Mysuru",
-          "agmarknet_markets": ["Mysore", "Mysuru", "Mysore (Bandipalya)"],
+          "agmarknet_markets": ["Mysore", "Mysore APMC", "Mysuru", "Mysuru APMC", "Mysore (Bandipalya)"],
           "lat": 12.2958,
           "lon": 76.6394
         },
@@ -56,7 +63,7 @@
             "hi": "हासन"
           },
           "district": "Hassan",
-          "agmarknet_markets": ["Hassan", "Arasikere"],
+          "agmarknet_markets": ["Hassan", "Hassan APMC", "Arasikere", "Arasikere APMC"],
           "lat": 13.0033,
           "lon": 76.1004
         },
@@ -68,7 +75,7 @@
             "hi": "मंड्या"
           },
           "district": "Mandya",
-          "agmarknet_markets": ["Mandya", "Maddur"],
+          "agmarknet_markets": ["Mandya", "Mandya APMC", "Maddur", "Maddur APMC", "Srirangapattana APMC"],
           "lat": 12.5218,
           "lon": 76.8951
         }

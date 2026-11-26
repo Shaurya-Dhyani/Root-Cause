@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-26T05:43:56.915392+00:00",
+  "generated_at": "2026-11-26T07:51:04.423786+00:00",
   "latest_price_date": "2026-11-26",
-  "data_source": "seed_demo",
+  "data_source": "seed_fallback",
   "demo_mode": true,
   "languages": [
     {
@@ -37,6 +37,7 @@
       },
       "agmarknet_names": [
         "Ragi (Finger Millet)",
+        "Ragi(Finger Millet)",
         "Ragi"
       ],
       "unit": "INR/quintal",
@@ -115,9 +116,7 @@
         "hi": "नारियल"
       },
       "agmarknet_names": [
-        "Coconut",
-        "Tender Coconut",
-        "Copra"
+        "Coconut"
       ],
       "unit": "INR/quintal",
       "perishability": "storable",
@@ -149,8 +148,11 @@
           "district": "Tumakuru",
           "agmarknet_markets": [
             "Tumkur",
+            "Tumkur APMC",
             "Tumakuru",
-            "Tiptur"
+            "Tumakuru APMC",
+            "Tiptur",
+            "Tiptur APMC"
           ],
           "lat": 13.3379,
           "lon": 77.1173
@@ -165,8 +167,11 @@
           "district": "Bengaluru Urban",
           "agmarknet_markets": [
             "Bangalore",
+            "Bangalore APMC",
             "Bengaluru",
-            "Binny Mill (F&V), Bangalore"
+            "Bengaluru APMC",
+            "Binny Mill (F&V), Bangalore",
+            "Binny Mill (FF&V) Bengaluru APMC"
           ],
           "lat": 12.9716,
           "lon": 77.5946
@@ -181,7 +186,9 @@
           "district": "Mysuru",
           "agmarknet_markets": [
             "Mysore",
+            "Mysore APMC",
             "Mysuru",
+            "Mysuru APMC",
             "Mysore (Bandipalya)"
           ],
           "lat": 12.2958,
@@ -197,7 +204,9 @@
           "district": "Hassan",
           "agmarknet_markets": [
             "Hassan",
-            "Arasikere"
+            "Hassan APMC",
+            "Arasikere",
+            "Arasikere APMC"
           ],
           "lat": 13.0033,
           "lon": 76.1004
@@ -212,7 +221,10 @@
           "district": "Mandya",
           "agmarknet_markets": [
             "Mandya",
-            "Maddur"
+            "Mandya APMC",
+            "Maddur",
+            "Maddur APMC",
+            "Srirangapattana APMC"
           ],
           "lat": 12.5218,
           "lon": 76.8951
